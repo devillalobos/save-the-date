@@ -3,13 +3,13 @@ export default function Cargando() {
   return (
     <main aria-busy="true" aria-label="Cargando">
       <header className="top"><span className="lnk">← Eventos</span><span className="sk sk-u" /></header>
-      <div className="sk sk-h1" />
-      <div className="sk sk-l corto" />
+      <h1><span className="sk sk-w">&nbsp;</span></h1>
+      <p className="mut"><span className="sk sk-wc">&nbsp;</span></p>
 
       <section className="cifras">
-        <div><div className="sk sk-n" /><span>invitados</span></div>
-        <div><div className="sk sk-n" /><span>abrieron su sobre</span></div>
-        <div><div className="sk sk-n" /><span>agregaron al calendario</span></div>
+        <div><b><span className="sk sk-nb">00</span></b><span>invitados</span></div>
+        <div><b><span className="sk sk-nb">00</span></b><span>abrieron su sobre</span></div>
+        <div><b><span className="sk sk-nb">00</span></b><span>agregaron al calendario</span></div>
       </section>
 
       <h2>Datos del evento</h2>
