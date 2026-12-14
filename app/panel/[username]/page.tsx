@@ -26,7 +26,6 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
     <EventoShell username={ev.username} anfitriones={ev.anfitriones} sub={`${TIPO_INFO[ev.tipo as Tipo]?.nombre} · ${fechaCorta(ev.fecha)}`}
       cifras={{ inv: guests.length, abiertos, cal }} inicial={(TABS_OK.includes(t ?? '') ? t : 'res') as Tab}>
       {e && <p className="aviso err">{e}</p>}
-      {g && <p className="aviso">Guardado.</p>}
 
       <section data-pn="res">
         <div className="cifras">
