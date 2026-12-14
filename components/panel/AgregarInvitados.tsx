@@ -39,12 +39,6 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
   const ejNombre = useRotar(NOMBRES, 3200, abierto && tab === 'escribir' && !nombre);
 
   useEffect(() => {
-    const h = () => { setTab('escribir'); setPaso('escribir'); setAbierto(true); };
-    addEventListener('agregar', h);
-    return () => removeEventListener('agregar', h);
-  }, []);
-
-  useEffect(() => {
     if (!abierto) return;
     const k = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false);
     addEventListener('keydown', k);

@@ -194,12 +194,8 @@
   @keyframes nm-big{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   @keyframes nm-small{from{opacity:0;transform:translateX(-100%) translateY(8px)}to{opacity:1;transform:translateX(-100%)}}
   .panel .evhd.sc .evsub.s1{opacity:0}
-  .panel .evsub.s2{display:grid;grid-template-columns:repeat(3,1fr) 44px;align-items:center;text-align:center;right:20px;top:64px;opacity:0;transition:opacity .2s;pointer-events:none;text-transform:none;letter-spacing:.01em;font-weight:400}
-  .panel .evhd.sc .evsub.s2{opacity:1;pointer-events:auto}
-  .panel .evsub.s2 button{all:unset;cursor:pointer;display:block;box-sizing:border-box;padding:2px 0 4px;text-align:center;font:400 11px/1.2 Inter,system-ui,sans-serif;color:var(--mut);border-bottom:2px solid transparent}
-  .panel .evsub.s2 button.on{border-bottom-color:var(--olive);color:var(--ink)}
-  .panel .evsub.s2 button.mas{width:34px;height:34px;padding:0;margin-left:10px;border:1px solid var(--olive);border-radius:50%;color:var(--olive);display:flex;align-items:center;justify-content:center}
-  .panel .evsub.s2 button.mas:active{background:var(--olive);color:var(--paper)}
+  .panel .evsub.s2{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;right:20px;top:68px;opacity:0;transition:opacity .2s;pointer-events:none;text-transform:none;letter-spacing:.01em;font-weight:400}
+  .panel .evhd.sc .evsub.s2{opacity:1}
   .panel .evsub.s2 b{display:block;font:600 16px/1.1 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
   .panel .evbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   .panel .evbar button{flex:1;padding:9px 0 6px}
@@ -304,12 +300,6 @@
 .panel .edit input{display:block;width:100%;box-sizing:border-box;margin:0 0 12px}
 .panel .edit input.big{font-size:24px}
 .panel .edit .seg{margin-bottom:4px}
-
-.panel .plus svg{display:block}
-.panel .cifras .cifra{all:unset;cursor:pointer;display:block}
-.panel .cifras .cifra:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
-.panel .filtro{display:flex;justify-content:space-between;align-items:baseline;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:6px 0 0;padding-bottom:8px;border-bottom:1px solid var(--ink)}
-.panel .filtro .lk{margin-top:0}
 
 /* Botón flotante de agregar invitados (teléfono): siempre visible sobre la barra de pestañas */
 .panel .plus svg{display:block}

@@ -7,7 +7,7 @@ import EliminarEvento from '@/components/panel/EliminarEvento';
 import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import EventoShell, { type Tab } from '@/components/panel/EventoShell';
 import EventoSk from '@/components/panel/EventoSk';
-import IrATab, { Cifra } from '@/components/panel/IrATab';
+import IrATab from '@/components/panel/IrATab';
 import { TIPO_INFO, type Tipo } from '@/lib/tipos';
 import { fechaCorta, mananaCR } from '@/lib/fechas';
 import { cargarEvento } from '@/lib/panelEvento';
@@ -28,9 +28,9 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
 
       <section data-pn="res">
         <div className="cifras">
-          <Cifra filtro="todos" n={guests.length}>invitados</Cifra>
-          <Cifra filtro="abiertos" n={abiertos}>abiertos</Cifra>
-          <Cifra filtro="cal" n={cal}>calendario</Cifra>
+          <div><b>{guests.length}</b><span>invitados</span></div>
+          <div><b>{abiertos}</b><span>abiertos</span></div>
+          <div><b>{cal}</b><span>calendario</span></div>
         </div>
         {guests.length === 0 && <p className="mut">Aún no hay invitados. Agrégalos en la pestaña Invitados.</p>}
         {guests.length > 0 && sin.length === 0 && <p className="mut">Todos abrieron su sobre.</p>}
