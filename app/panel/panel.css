@@ -355,3 +355,11 @@
 .panel .mdl-x{display:block;margin:16px auto 0;text-align:center}
 .panel .mdl label{text-transform:none;letter-spacing:.01em;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);margin-top:14px}
 .panel .mdl label b{font:600 13px ui-monospace,Menlo,monospace;background:#2a2a2014;padding:1px 6px;text-transform:none;letter-spacing:0}
+
+/* Cambio de pestaña: el contenido entra deslizándose desde el lado hacia el que te mueves */
+.panel .evtabs{overflow-x:clip}
+@keyframes ev-d{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+@keyframes ev-i{from{opacity:0;transform:translateX(-32px)}to{opacity:1;transform:none}}
+.panel .evtabs[data-dir=d] [data-pn]{animation:ev-d .32s cubic-bezier(.23,1,.32,1)}
+.panel .evtabs[data-dir=i] [data-pn]{animation:ev-i .32s cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.panel .evtabs[data-dir] [data-pn]{animation:ev-in .18s ease-out}}

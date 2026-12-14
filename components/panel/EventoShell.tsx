@@ -45,7 +45,11 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
 
   useEffect(() => { if (sc) setRe(true); }, [sc]);
 
+  const tRef = useRef<Tab>(inicial);
+  const [dir, setDir] = useState<'' | 'd' | 'i'>('');
   const ir = (k: Tab) => {
+    if (k !== tRef.current) setDir(TABS.findIndex((x) => x.k === k) > TABS.findIndex((x) => x.k === tRef.current) ? 'd' : 'i'); // el contenido entra desde el lado hacia el que te mueves
+    tRef.current = k;
     setT(k);
     (raiz.current?.closest('.panel') as HTMLElement | null)?.scrollTo({ top: 0 });
   };
@@ -72,7 +76,7 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
           </button>
         ))}
       </nav>
-      <div className="evtabs" data-t={t}>{children}</div>
+      <div className="evtabs" data-t={t} data-dir={dir}>{children}</div>
     </div>
   );
 }
