@@ -273,3 +273,9 @@
 
 .panel .drawer,.panel .drawer-wrap,.panel .dbody,.panel .dlist{overscroll-behavior:contain}
 .panel .drawer-wrap{touch-action:pan-y}
+
+/* La lista solo se mueve de arriba a abajo: nada de scroll lateral */
+.panel .dbody.pin .dlist,.panel .dbody.pin .dform{overflow-x:hidden;overflow-y:auto;touch-action:pan-y;min-width:0}
+.panel .dbody.pin .dlist ul.enlista{width:100%}
+.panel .dbody.pin .dlist ul.enlista button{margin-right:0;padding:4px 0 4px 14px}
+.panel .dbody.pin .dlist ul.enlista li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
