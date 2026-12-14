@@ -3,11 +3,11 @@ import { notFound } from 'next/navigation';
 import ColoresEvento from '@/components/panel/ColoresEvento';
 import GuestList from '@/components/panel/GuestList';
 import TipoCampos from '@/components/panel/TipoCampos';
-import ImportGuests from '@/components/panel/ImportGuests';
+import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import { esPlural, TIPO_INFO, type Tipo } from '@/lib/tipos';
 import { textos } from '@/lib/i18n';
 import { createClient } from '@/lib/supabase/server';
-import { agregarInvitado, guardarEvento } from '../actions';
+import { guardarEvento } from '../actions';
 
 const cuando = (iso: string) =>
   new Intl.DateTimeFormat('es-CR', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Costa_Rica' }).format(new Date(iso));
@@ -46,20 +46,9 @@ export default async function Evento({ params, searchParams }: { params: Promise
         <div><b>{cal}</b><span>agregaron al calendario</span></div>
       </section>
 
-      <h2>Invitados</h2>
+      <div className="hrow h2row"><h2>Invitados</h2><AgregarInvitados usuario={ev.username} /></div>
       <GuestList usuario={ev.username} tops={tops} anfitriones={ev.anfitriones} guests={guests} />
 
-      <div className="dos">
-        <form action={agregarInvitado} className="stack">
-          <h3>Agregar uno</h3>
-          <input type="hidden" name="username" value={ev.username} />
-          <label>Nombre (con tildes)<input name="nombre" required placeholder="María José Vargas" /></label>
-          <label>Idioma<select name="idioma"><option value="es">Español</option><option value="en">English</option></select></label>
-          <label>WhatsApp (opcional)<input name="telefono" inputMode="tel" placeholder="8888 8888" /></label>
-          <button className="btn">Agregar invitado</button>
-        </form>
-        <ImportGuests usuario={ev.username} />
-      </div>
 
       <h2>Datos del evento</h2>
       <form action={guardarEvento} className="stack">
