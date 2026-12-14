@@ -75,12 +75,9 @@ export function textos(lang: Lang, fechaIso: string) {
 }
 export type Textos = ReturnType<typeof textos>;
 
-// Idioma: ?lang= > cookie > idioma del teléfono
-export function elegirLang(q?: string | null, cookie?: string | null, accept?: string | null): Lang {
+// Idioma: español por defecto. Solo cambia a inglés con ?lang=en (o si ese link ya se abrió antes).
+export function elegirLang(q?: string | null, cookie?: string | null, _accept?: string | null): Lang {
   if (q === 'en' || q === 'es') return q;
   if (cookie === 'en' || cookie === 'es') return cookie;
-  const a = (accept || '').toLowerCase();
-  const iEs = a.indexOf('es'), iEn = a.indexOf('en');
-  if (iEn !== -1 && (iEs === -1 || iEn < iEs)) return 'en';
   return 'es';
 }
