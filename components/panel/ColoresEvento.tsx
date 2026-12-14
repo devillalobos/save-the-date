@@ -8,7 +8,7 @@ type Op = { n: string; hex: string | null };
 const BASE: Record<string, string> = { Olivo: '#566236', Dorado: '#c9a24d' };
 const muestra = (o: Op) => o.hex ?? BASE[o.n] ?? '#999';
 
-function Campo({ nombre, titulo, opciones, valor, set, editando, caja }: { nombre: string; titulo: string; opciones: Op[]; valor: string | null; set: (v: string | null) => void; editando: boolean; caja: (el: HTMLDivElement | null) => void }) {
+function Campo({ orden, nombre, titulo, opciones, valor, set, editando, caja }: { orden: number; nombre: string; titulo: string; opciones: Op[]; valor: string | null; set: (v: string | null) => void; editando: boolean; caja: (el: HTMLDivElement | null) => void }) {
   const preset = opciones.find((o) => o.hex === valor);
   const personalizado = valor !== null && !preset;
   const actual = preset ?? (personalizado ? { n: 'Personalizado', hex: valor } : opciones[0]);
@@ -25,9 +25,9 @@ function Campo({ nombre, titulo, opciones, valor, set, editando, caja }: { nombr
       <div className="plab"><span className="ps">{titulo}</span><b>{actual.n}</b></div>
       <div className="pmore" aria-hidden={!editando}>
         {opciones.map((o, i) => (
-          <button type="button" key={o.n} tabIndex={editando ? 0 : -1} className={'pd' + (valor === o.hex ? ' on' : '')} style={{ background: muestra(o), transitionDelay: editando ? `${i * 40}ms` : '0ms' }} aria-label={o.n} aria-pressed={valor === o.hex} onClick={() => set(o.hex)} />
+          <button type="button" key={o.n} tabIndex={editando ? 0 : -1} className={'pd' + (valor === o.hex ? ' on' : '')} style={{ background: muestra(o), transitionDelay: editando ? `${orden * 130 + i * 38}ms` : '0ms' }} aria-label={o.n} aria-pressed={valor === o.hex} onClick={() => set(o.hex)} />
         ))}
-        <label className={'pd otro' + (personalizado ? ' on' : '')} style={{ ...(personalizado ? { background: valor! } : {}), transitionDelay: editando ? `${opciones.length * 40}ms` : '0ms' }} aria-label="Otro color">
+        <label className={'pd otro' + (personalizado ? ' on' : '')} style={{ ...(personalizado ? { background: valor! } : {}), transitionDelay: editando ? `${orden * 130 + opciones.length * 38}ms` : '0ms' }} aria-label="Otro color">
           <input type="color" tabIndex={editando ? 0 : -1} value={valor ?? '#4f5a30'} onChange={(e) => set(e.target.value)} />
         </label>
       </div>
@@ -72,7 +72,7 @@ export default function ColoresEvento({ sobre, sello, editando }: { sobre: strin
       cajas.current.forEach((c, i) => {
         const f = antes[i], l = ahora[i];
         if (!c || !f || !l) return;
-        c.animate([{ transform: `translate(${f.x - l.x}px, ${f.y - l.y}px)`, width: `${f.w}px`, height: `${f.h}px` }, { transform: 'none', width: `${l.w}px`, height: `${l.h}px` }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
+        c.animate([{ transform: `translate(${f.x - l.x}px, ${f.y - l.y}px)`, width: `${f.w}px`, height: `${f.h}px` }, { transform: 'none', width: `${l.w}px`, height: `${l.h}px` }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
       });
     }
     medidas.current = ahora;
@@ -83,8 +83,8 @@ export default function ColoresEvento({ sobre, sello, editando }: { sobre: strin
     <div className="pers">
       <canvas ref={cv} className="prev" aria-label="Vista previa del sobre" />
       <div className={'pitems' + (editando ? ' ed' : '')}>
-        <Campo caja={(el) => { cajas.current[0] = el; }} nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} editando={editando} />
-        <Campo caja={(el) => { cajas.current[1] = el; }} nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} editando={editando} />
+        <Campo orden={0} caja={(el) => { cajas.current[0] = el; }} nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} editando={editando} />
+        <Campo orden={1} caja={(el) => { cajas.current[1] = el; }} nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} editando={editando} />
       </div>
     </div>
   );

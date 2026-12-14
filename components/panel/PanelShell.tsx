@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import Toast from './Toast';
 
 const UMBRAL = 64; // cuánto hay que estirar para que recargue
 const MAX = 96;
@@ -64,6 +65,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
         </div>
         {children}
       </div>
+      <Toast />
     </div>
   );
 }
