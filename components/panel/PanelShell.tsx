@@ -21,6 +21,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const ini = (e: TouchEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.('.drawer-wrap')) return; // dentro del panel de invitados no se estira la página
       if (est.current.ocupado || el.scrollTop > 0 || e.touches.length !== 1) return;
       est.current.y0 = e.touches[0].clientY; est.current.activo = true; est.current.pull = 0;
     };

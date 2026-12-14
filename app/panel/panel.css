@@ -270,3 +270,6 @@
 .panel .gu-sencillo i:nth-child(2){animation-delay:.15s}.panel .gu-sencillo i:nth-child(3){animation-delay:.3s}
 @keyframes gu-pulso{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.panel .gu *{animation:none!important}.panel .gu-bub,.panel .gu-sp{opacity:0}}
+
+.panel .drawer,.panel .drawer-wrap,.panel .dbody,.panel .dlist{overscroll-behavior:contain}
+.panel .drawer-wrap{touch-action:pan-y}
