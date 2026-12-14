@@ -28,18 +28,18 @@ const Sencillo = () => (
   <div className="gu-sencillo" aria-hidden="true"><i /><i /><i /></div>
 );
 
-export default function Guardando({ estado, tipo, n }: { estado: EstadoGuardado; tipo: string; n: number }) {
+export default function Guardando({ estado, tipo, n, titulo = 'Guardando a tus invitados', listo }: { estado: EstadoGuardado; tipo: string; n?: number; titulo?: string; listo?: string }) {
   return (
-    <div className={`gu ${estado === 'listo' ? 'ok' : 'sav'}`} role="alertdialog" aria-modal="true" aria-live="polite" aria-label="Guardando invitados">
+    <div className={`gu ${estado === 'listo' ? 'ok' : 'sav'}`} role="alertdialog" aria-modal="true" aria-live="polite" aria-label={titulo}>
       {tipo === 'boda' ? <Champan /> : <Sencillo />}
       <div className="gu-t">
         <div className="gu-a">
-          <h3>Guardando a tus invitados<span className="gu-dots"><span>.</span><span>.</span><span>.</span></span></h3>
+          <h3>{titulo}<span className="gu-dots"><span>.</span><span>.</span><span>.</span></span></h3>
           <p>No cierres esta pantalla</p>
         </div>
         <div className="gu-b">
           <div className="gu-ck"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#efe8da" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg></div>
-          <h3>Listo, {n} {n === 1 ? 'invitado' : 'invitados'} en tu lista</h3>
+          <h3>{listo ?? `Listo, ${n} ${n === 1 ? 'invitado' : 'invitados'} en tu lista`}</h3>
         </div>
       </div>
     </div>

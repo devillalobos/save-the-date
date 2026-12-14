@@ -1,8 +1,9 @@
 'use client';
 import { useState } from 'react';
+import BotonGuardar from './BotonGuardar';
 
 // Datos del evento: se ven como texto y solo se editan al tocar "Editar". Cancelar devuelve los valores guardados.
-export default function DatosEditable({ children, peligro }: { children: React.ReactNode; peligro?: React.ReactNode }) {
+export default function DatosEditable({ children, peligro, tipo }: { children: React.ReactNode; peligro?: React.ReactNode; tipo: string }) {
   const [ed, setEd] = useState(false);
   const [k, setK] = useState(0);
   return (
@@ -14,11 +15,10 @@ export default function DatosEditable({ children, peligro }: { children: React.R
           : <button type="button" className="btn addtop" onClick={() => setEd(true)}>Editar</button>}
       </div>
       <fieldset key={k} className="datosfs" disabled={!ed}>{children}</fieldset>
-      {peligro}
+      {ed && peligro}
       {ed && (
-        // El form se envía con los campos aún activos; después se vuelve a bloquear.
         <div className="guardar-bar">
-          <button className="btn guardar" name="t" value="dat" onClick={() => setTimeout(() => setEd(false), 600)}>Guardar cambios</button>
+          <BotonGuardar valor="dat" tipo={tipo} titulo="Guardando los datos" listo="Listo, datos guardados" alTerminar={() => setEd(false)} />
         </div>
       )}
     </div>

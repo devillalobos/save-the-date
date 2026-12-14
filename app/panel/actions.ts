@@ -70,7 +70,7 @@ export async function guardarEvento(f: FormData) {
   }
   const { error } = await sb.from('events').update(cambios).eq('username', username);
   if (error) err(`/panel/${username}?t=${t}`, 'No se pudo guardar');
-  redirect(`/panel/${username}?g=1&t=${t}`);
+  redirect(`/panel/${username}?g=${Date.now()}&t=${t}`); // la marca cambia la dirección en cada guardado, para que el panel sepa que terminó
 }
 
 type Fila = { nombre: string; idioma?: string; telefono?: string };

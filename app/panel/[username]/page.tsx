@@ -7,6 +7,7 @@ import EliminarEvento from '@/components/panel/EliminarEvento';
 import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import EventoShell, { type Tab } from '@/components/panel/EventoShell';
 import EventoSk from '@/components/panel/EventoSk';
+import BotonGuardar from '@/components/panel/BotonGuardar';
 import DatosEditable from '@/components/panel/DatosEditable';
 import IrATab from '@/components/panel/IrATab';
 import { TIPO_INFO, type Tipo } from '@/lib/tipos';
@@ -54,7 +55,7 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
       <form action={guardarEvento} className="stack" data-pn="dat sob">
         <input type="hidden" name="username" value={ev.username} />
         <div className="evtop" data-pn="sob"><h2 className="evtit">Personalización</h2></div>
-        <DatosEditable peligro={<EliminarEvento username={ev.username} invitados={guests.length} nombre={ev.anfitriones} />}>
+        <DatosEditable tipo={ev.tipo} peligro={<EliminarEvento username={ev.username} invitados={guests.length} nombre={ev.anfitriones} />}>
         <div className="grid2">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
           <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} min={ev.fecha >= mananaCR() ? mananaCR() : undefined} required />{ev.fecha >= mananaCR() && <span className="hint">Solo desde mañana en adelante</span>}</label>
@@ -64,7 +65,7 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
         </div>
         </DatosEditable>
         <div data-pn="sob"><ColoresEvento sobre={ev.color_sobre} sello={ev.color_sello} /></div>
-        <div data-pn="sob" className="guardar-bar"><button className="btn guardar" name="t" value="sob">Guardar cambios</button></div>
+        <div data-pn="sob" className="guardar-bar"><BotonGuardar valor="sob" tipo={ev.tipo} titulo="Guardando la personalización" listo="Listo, personalización guardada" /></div>
       </form>
     </EventoShell>
   );
