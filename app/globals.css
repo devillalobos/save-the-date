@@ -78,3 +78,6 @@ canvas{position:fixed;inset:0;width:100%;height:calc(var(--vh,1vh)*100);display:
 #mute.on i{animation:eq 1s ease-in-out infinite}
 #mute.on i:nth-child(2){animation-delay:.2s}#mute.on i:nth-child(3){animation-delay:.4s}
 @keyframes eq{0%,100%{height:5px}50%{height:15px}}
+
+#nombre .hwname{display:block;height:clamp(84px,25vw,150px);width:calc(clamp(84px,25vw,150px)*var(--ar));max-width:84vw;margin-top:4px}
+#nombre .hwname path{fill:#1F2A22;stroke:#1F2A22}
