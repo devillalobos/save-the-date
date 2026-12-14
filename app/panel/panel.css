@@ -316,10 +316,10 @@
 .panel .evtop .btn.addtop{flex:0 0 auto}
 .panel .evtop .evtit{border:0;padding:0}
 
-/* Datos y Personalización: al bajar, el encabezado solo deja el nombre del evento arriba a la derecha */
+/* Datos y Personalización: encabezado siempre compacto, solo con el nombre del evento arriba a la derecha */
 @media (max-width:820px){
-  .panel .evhd{transition:height .22s cubic-bezier(.23,1,.32,1),border-color .2s}
-  .panel .evhd.solo.sc{height:64px}
-  .panel .evhd.solo.sc .evsub.s2{display:none}
+  .panel .evhd.solo,.panel .evhd.solo.sc{height:64px}
+  .panel .evhd.solo .evsub,.panel .evhd.solo.sc .evsub{display:none}
+  .panel .evhd.solo .evnm,.panel .evhd.solo.sc .evnm{top:26px;left:calc(100% - 20px);transform:translateX(-100%);font-size:20px;line-height:22px;max-width:calc(100% - 136px);text-align:right;animation:none}
   .panel .evtabs[data-t=sob] .evtop,.panel .evtabs[data-t=dat] .evtop{top:64px}
 }
