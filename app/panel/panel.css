@@ -214,3 +214,16 @@
   .panel .evbar svg{display:none}
   .panel .evbar button[aria-selected=true]{color:var(--ink);box-shadow:0 2px 0 var(--olive)}
 }
+
+/* Esqueleto del evento: calmo y con las medidas de lo real */
+.panel .sk{background:#2a2a2012;border-radius:3px}
+.panel .evnm .sk-w{display:inline-block;width:230px;max-width:100%;vertical-align:top;height:1.05em;border-radius:4px}
+.panel .evsub .sk-wc{display:inline-block;width:150px;height:11px;vertical-align:top}
+.panel .cifras b .sk-nb{display:inline-block;font:inherit;color:transparent;text-transform:none;width:54px;height:.9em;vertical-align:top}
+.panel .sk-lista{border-top:0;margin-top:26px}
+.panel .sk-fila{padding:15px 0;border-bottom:1px solid var(--rule)}
+.panel .sk-fila:first-child{border-top:1px solid var(--ink)}
+.panel .sk-t{height:19px;width:52%;margin-bottom:9px}
+.panel .sk-l{height:11px;width:30%;margin-top:0}
+.panel .sk-l.corto{width:30%}
+.panel .sk-fila:nth-child(2) .sk-t{width:40%}.panel .sk-fila:nth-child(3) .sk-t{width:60%}
