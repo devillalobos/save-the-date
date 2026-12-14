@@ -1,15 +1,19 @@
 'use client';
 import { useEffect } from 'react';
-import { markup } from '@/lib/markup';
 
-export default function Experience({ nombre, svg = '' }: { nombre: string; svg?: string }) {
+export type Cfg = {
+  swipe: string; hold: string; pull: string; units: string[];
+  pareja: string; cardFecha: string; fecha: string;
+};
+
+export default function Experience({ nombre, svg = '', html, cfg }: { nombre: string; svg?: string; html: string; cfg: Cfg }) {
   useEffect(() => {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     import('@/lib/experience').then(({ init }) => {
-      if (!cancelled) cleanup = init(nombre, svg);
+      if (!cancelled) cleanup = init(nombre, svg, cfg);
     });
     return () => { cancelled = true; cleanup?.(); };
-  }, [nombre]);
-  return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: markup }} />;
+  }, [nombre, svg, html]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: html }} />;
 }

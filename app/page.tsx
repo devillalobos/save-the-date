@@ -1,5 +1,6 @@
-import Experience from '@/components/Experience';
+import { Pagina, meta, type SP } from '@/lib/page';
 
-export default function Home() {
-  return <Experience nombre="" />;
+export const generateMetadata = ({ searchParams }: { searchParams: SP }) => meta(searchParams, false);
+export default function Home({ searchParams }: { searchParams: SP }) {
+  return <Pagina sp={searchParams} />;
 }

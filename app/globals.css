@@ -55,7 +55,7 @@ canvas{position:fixed;inset:0;width:100%;height:calc(var(--vh,1vh)*100);display:
 .hw path{fill:#A8864A;fill-opacity:0;stroke:#A8864A;stroke-width:14;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
 .in .hw path{animation:write var(--d) cubic-bezier(.45,.05,.55,.95) forwards,ink .4s ease forwards;animation-delay:var(--s),calc(var(--s) + var(--d) - .15s)}
 @keyframes write{to{stroke-dashoffset:0}}@keyframes ink{to{fill-opacity:1;stroke-width:0}}
-.rv>.hw{filter:none!important}.hw[data-x]{max-width:76vw;height:auto}
+.rv>.hw{filter:none!important}
 
 .fr{position:absolute;inset:max(16px,3.5vw);border:1px solid rgba(168,134,74,.55);pointer-events:none}
 .fr:after{content:"";position:absolute;inset:6px;border:.5px solid rgba(168,134,74,.4)}
@@ -81,3 +81,7 @@ canvas{position:fixed;inset:0;width:100%;height:calc(var(--vh,1vh)*100);display:
 
 #nombre .hwname{display:block;height:clamp(84px,25vw,150px);width:calc(clamp(84px,25vw,150px)*var(--ar));max-width:84vw;margin-top:4px}
 #nombre .hwname path{fill:#1F2A22;stroke:#1F2A22}
+
+#lang{position:fixed;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:40;display:flex;gap:6px;align-items:center;padding:7px 11px;border-radius:20px;border:1px solid rgba(168,134,74,.35);background:rgba(236,231,222,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 10px Inter;letter-spacing:.18em;color:#A89C82;text-decoration:none}
+#lang b{font-weight:500}#lang b.on{color:#5E5848}#lang span{opacity:.5}
+.hw.hwlong{max-width:78vw;height:auto}

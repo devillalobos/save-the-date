@@ -1,23 +1,15 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { SITE_URL, TITLE, DESC } from '@/lib/site';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESC,
   applicationName: 'Save the date',
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    locale: 'es_CR',
-    url: '/',
     siteName: 'Andrea & Steven',
-    title: TITLE,
-    description: DESC,
     images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'Sobre verde con sello dorado · Save the date Andrea & Steven' }],
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: ['/og.jpg'] },
   appleWebApp: { title: 'A & S', statusBarStyle: 'default' },
   formatDetection: { telephone: false },
 };
