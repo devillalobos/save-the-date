@@ -1,20 +1,22 @@
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:root{-webkit-text-size-adjust:100%}html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 
 :root{color-scheme:light;--bg:#ECE7DE;--ink:#4A4234}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;touch-action:none;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overscroll-behavior:none}
 body{overflow:hidden}
 
-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:calc(var(--vh,1vh)*100);display:block;touch-action:none}
 
 .ui{position:fixed;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .6s ease}
-#top{top:7vh}
-#hola{position:fixed;left:0;right:0;top:0;height:72vh;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;pointer-events:none;z-index:3;will-change:transform,opacity}
+#top{top:calc(var(--vh,1vh)*7)}
+#hola{position:fixed;left:0;right:0;top:0;height:calc(var(--vh,1vh)*72);display:flex;flex-direction:column;justify-content:center;padding:0 9vw;pointer-events:none;z-index:3;will-change:transform,opacity}
 #hola i{font:italic 300 clamp(28px,8vw,44px) 'Cormorant Garamond',serif;color:#8A806B}
 #hola h1{margin:0;font:300 clamp(60px,19vw,140px)/.95 'Cormorant Garamond',serif;letter-spacing:-.02em;color:#1F2A22}
 #top b{display:block;font:500 10px Inter;letter-spacing:6px;text-transform:uppercase;color:#8A806B}
 #top i{display:block;font:italic 300 28px 'Cormorant Garamond',serif;margin-top:8px}
-#hint{bottom:6vh;font:500 11px Inter;letter-spacing:4px;text-transform:uppercase;color:#5E5848;z-index:4;transition:opacity .6s ease,bottom .8s cubic-bezier(.22,1,.36,1)}
-#hint.intro{bottom:22vh}
+#hint{bottom:calc(var(--vh,1vh)*6);font:500 11px Inter;letter-spacing:4px;text-transform:uppercase;color:#5E5848;z-index:4;transition:opacity .6s ease,bottom .8s cubic-bezier(.22,1,.36,1)}
+#hint.intro{bottom:calc(var(--vh,1vh)*22)}
 #hint.nudge{animation:nudge 1.6s cubic-bezier(.45,0,.55,1) infinite}
 #hint.nudge:after{animation:grow 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
@@ -28,8 +30,8 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-actio
 #inv.on{pointer-events:auto}
 #track{will-change:transform}
 #inv .sec{background:transparent}
-.sec{height:100vh}
-.sec{display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:18svh 8vw;color:#2F4A3A}
+.sec{height:calc(var(--vh,1vh)*100)}
+.sec{display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:calc(var(--vh,1vh)*18) 8vw;color:#2F4A3A}
 .g{position:absolute;left:50%;width:min(130vw,760px);transform:translateX(-50%);pointer-events:none;transition:transform 1.6s cubic-bezier(.22,1,.36,1),opacity 1.6s}
 .g.t{top:-2%;transform:translate(-50%,-60%) rotate(180deg);opacity:0}.g.b{bottom:-2%;transform:translate(-50%,60%);opacity:0}
 .in .g.t{transform:translate(-50%,0) rotate(180deg);opacity:1}.in .g.b{transform:translate(-50%,0);opacity:1}
@@ -61,7 +63,7 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-actio
 .mono i{font-style:italic}
 .wm{position:absolute;inset:0;display:grid;place-items:center;font:clamp(260px,90vw,520px)/1 'Great Vibes',cursive;color:#A8864A;opacity:.07;pointer-events:none}
 .orn{width:150px;height:14px;margin:4px 0 8px}
-#ih{position:fixed;left:0;right:0;bottom:5vh;z-index:6;text-align:center;font:500 11px Inter;letter-spacing:4px;text-transform:uppercase;color:#5E5848;opacity:0;transition:opacity .6s;pointer-events:none}
+#ih{position:fixed;left:0;right:0;bottom:calc(var(--vh,1vh)*5);z-index:6;text-align:center;font:500 11px Inter;letter-spacing:4px;text-transform:uppercase;color:#5E5848;opacity:0;transition:opacity .6s;pointer-events:none}
 #ih:after{content:"";display:block;width:1px;height:38px;margin:12px auto 0;background:linear-gradient(#5E5848,transparent)}
 #ih.on{opacity:1;animation:nudge 1.6s cubic-bezier(.45,0,.55,1) infinite}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
