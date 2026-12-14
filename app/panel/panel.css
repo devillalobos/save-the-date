@@ -334,7 +334,6 @@
 
 /* Datos y Personalización: aire bajo el título, guardar grande y zona de peligro */
 .panel fieldset.datosfs{padding-top:16px}
-.panel .evtabs [data-pn=sob]:not(.evtop):not(.guardar-bar){padding-top:16px}
 .panel .guardar-bar{position:sticky;bottom:0;z-index:10;background:var(--paper);padding:12px 0;margin-top:20px;border-top:1px solid var(--rule)}
 .panel .btn.guardar{display:block;box-sizing:border-box;width:100%;text-align:center;padding:16px}
 @media (max-width:820px){.panel .guardar-bar{bottom:calc(max(0px,env(safe-area-inset-bottom) - 12px) + 52px)}}
