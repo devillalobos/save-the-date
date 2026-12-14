@@ -73,27 +73,45 @@
 .panel .btn{text-decoration:none;display:inline-block}
 .panel .hint{display:block;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--mut);margin-top:6px;text-transform:none}
 @media(max-width:820px){.panel .hrow{flex-direction:column;align-items:flex-start;gap:14px}}
-/* Panel lateral: agregar invitados */
+/* Panel lateral: agregar invitados (pensado primero para el teléfono) */
 .panel .h2row{margin:72px 0 18px;border-top:1px solid var(--rule);padding-top:28px}
 .panel .h2row h2{margin:0;border:0;padding:0}
 .panel .drawer-wrap{position:fixed;inset:0;z-index:50}
 .panel .drawer-dim{position:absolute;inset:0;background:#2a2a2055}
-.panel .drawer{position:absolute;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--paper);padding:26px 30px 120px;overflow:auto;box-shadow:-20px 0 40px -20px #0006}
+.panel .drawer{position:absolute;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--paper);padding:22px 24px 0;display:flex;flex-direction:column;box-shadow:-20px 0 40px -20px #0006}
+.panel .dbody{flex:1;overflow:auto;padding-bottom:24px;-webkit-overflow-scrolling:touch}
 .panel .dh{display:flex;justify-content:space-between;align-items:baseline}
-.panel .dh h3{font-weight:300;font-size:32px;margin:0}
-.panel .tabs{display:flex;gap:26px;border-bottom:1px solid var(--rule);margin:18px 0 8px}
+.panel .dh h3{font-weight:300;font-size:30px;margin:0}
+.panel .tabs{display:flex;gap:24px;border-bottom:1px solid var(--rule);margin:14px 0 18px}
 .panel .tabs button{all:unset;cursor:pointer;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-bottom:10px}
 .panel .tabs button.on{color:var(--ink);border-bottom:2px solid var(--olive);margin-bottom:-1px}
+.panel .drawer label{display:block;margin-top:14px}
+.panel .drawer input.big{font-size:26px}
 .panel .drawer textarea{font:400 20px/1.45 "Cormorant Garamond",Georgia,serif;width:100%;color:var(--ink);background:#f5f0e5;border:1px solid var(--ink);padding:12px 14px;border-radius:0;resize:vertical;margin-top:8px}
 .panel .drawer textarea:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 1px var(--olive)}
-.panel .drawer label{display:block;margin-top:16px}
-.panel .drop{border:1px dashed var(--ink);background:#f5f0e5;padding:40px 20px;text-align:center;font-size:22px;cursor:pointer;margin-top:12px}
+.panel .lk,.panel .adv{all:unset;cursor:pointer;display:inline-block;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--olive);margin-top:16px}
+.panel .lk{border-bottom:1px solid var(--olive);padding-bottom:2px}
+.panel .lk:disabled{opacity:.4;cursor:default}
+.panel .adv{display:block;color:var(--mut);margin-top:20px}
+.panel .advbox{border:1px solid var(--rule);background:#f5f0e5;padding:14px;margin-top:10px}
+.panel .advbox .lab{margin:0 0 8px;display:block}
+.panel .seg{display:flex;border:1px solid var(--ink);height:40px;width:210px}
+.panel .seg button{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;justify-content:center;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--mut)}
+.panel .seg button.on{background:var(--ink);color:var(--paper)}
+.panel .addb{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;margin-top:20px;border:1px solid var(--ink);font:500 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:15px;color:var(--ink)}
+.panel .addb:disabled{opacity:.4;cursor:default}
+.panel .lab{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:26px 0 4px}
+.panel ul.enlista{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.panel ul.enlista li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule);font-size:23px}
+.panel ul.enlista button{all:unset;cursor:pointer;font:500 20px Inter,system-ui,sans-serif;color:var(--mut);padding:4px 10px;margin-right:-10px}
+.panel .pegar{margin-top:30px;border-top:1px solid var(--rule);padding-top:4px}
+.panel .drop{border:1px dashed var(--ink);background:#f5f0e5;padding:40px 20px;text-align:center;font-size:22px;cursor:pointer}
 .panel .drop.on{border-color:var(--olive);background:#ece5d3}
 .panel .drop small{display:block;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--mut);margin-top:8px}
-.panel .lab{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}
 .panel table.prev{width:100%;border-collapse:collapse}
 .panel table.prev th{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px 0;border-bottom:1px solid var(--ink)}
 .panel table.prev td{font-size:19px;padding:9px 0;border-bottom:1px solid var(--rule)}
 .panel table.prev td.l{font:500 12px Inter,system-ui,sans-serif;color:var(--mut)}
-.panel .ok{font:500 12px Inter,system-ui,sans-serif;color:var(--olive);margin-top:14px}
-.panel .dfoot{position:absolute;left:30px;right:30px;bottom:26px}
+.panel .dfoot{padding:14px 0 max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--paper)}
+.panel .dfoot .btn{width:100%;text-align:center;padding:16px}
+@media (max-width:640px){.panel .drawer{width:100vw;padding:18px 20px 0}.panel .drawer-dim{display:none}}

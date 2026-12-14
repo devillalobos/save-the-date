@@ -5,13 +5,13 @@ import { useRotar } from '@/lib/useRotar';
 import { importarInvitados } from '@/app/panel/actions';
 
 type Fila = { nombre: string; idioma: string; telefono: string };
-const EJEMPLOS = [
+type Tab = 'escribir' | 'importar';
+
+const NOMBRES = ['Juan Pérez', 'María Rodríguez', 'Carlos Gómez', 'Ana López', 'Luis Hernández', 'Sofía Martínez', 'Camila Vargas', 'Diego Castro'];
+const PEGAR = [
   'Juan Pérez\nMaría Rodríguez, en\nCarlos Gómez, es, +506 8888 8888',
   'Ana López\nLuis Hernández, es\nSofía Martínez, en, +506 7777 7777',
-  'Pedro Ramírez\nLucía Fernández, es, +506 8333 3333\nDiego Castro, en',
-  'Camila Vargas\nAndrés Morales\nValeria Jiménez, en, +506 8444 4444',
 ];
-type Tab = 'escribir' | 'importar';
 
 const pick = (r: Record<string, any>, keys: string[]) => {
   for (const k of Object.keys(r)) if (keys.includes(k.trim().toLowerCase())) return String(r[k] ?? '').trim();
@@ -19,13 +19,13 @@ const pick = (r: Record<string, any>, keys: string[]) => {
 };
 const esIdioma = (s: string) => /^(es|en|español|espanol|spanish|english|ingl)/i.test(s.trim());
 
-// "Nombre, idioma, teléfono" por línea. Solo el nombre es obligatorio; el idioma y el teléfono se reconocen aunque vengan en otro orden.
-function lineas(texto: string, idiomaBase: string): Fila[] {
+// Una línea por invitado: "Nombre, idioma, teléfono". Solo el nombre es obligatorio.
+function lineas(texto: string): Fila[] {
   return texto.split('\n').map((l) => {
     const [nombre = '', ...resto] = l.split(',').map((x) => x.trim());
-    let idioma = '', telefono = '';
-    for (const x of resto) { if (esIdioma(x)) idioma = x; else if (/\d{6,}/.test(x.replace(/\D/g, '')) || /^\+?[\d\s()-]+$/.test(x)) telefono = x; }
-    return { nombre, idioma: idioma || idiomaBase, telefono };
+    let idioma = 'es', telefono = '';
+    for (const x of resto) { if (esIdioma(x)) idioma = x; else if (/^\+?[\d\s()-]{6,}$/.test(x)) telefono = x; }
+    return { nombre, idioma, telefono };
   }).filter((f) => f.nombre);
 }
 
@@ -33,14 +33,22 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [tab, setTab] = useState<Tab>('escribir');
-  const [texto, setTexto] = useState('');
+  const [lista, setLista] = useState<Fila[]>([]);
+  const [nombre, setNombre] = useState('');
+  const [telefono, setTelefono] = useState('');
   const [idioma, setIdioma] = useState('es');
+  const [verTel, setVerTel] = useState(false);
+  const [verAv, setVerAv] = useState(false);
+  const [verPegar, setVerPegar] = useState(false);
+  const [pegado, setPegado] = useState('');
   const [archivo, setArchivo] = useState<Fila[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const [arrastrando, setArrastrando] = useState(false);
-  const ej = useRotar(EJEMPLOS, 3500, abierto && tab === 'escribir' && !texto);
   const fileRef = useRef<HTMLInputElement>(null);
+  const nombreRef = useRef<HTMLInputElement>(null);
+  const ejNombre = useRotar(NOMBRES, 3200, abierto && tab === 'escribir' && !nombre);
+  const ejPegar = useRotar(PEGAR, 3500, verPegar && !pegado);
 
   useEffect(() => {
     if (!abierto) return;
@@ -49,8 +57,22 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
     return () => removeEventListener('keydown', k);
   }, [abierto]);
 
-  const escritos = lineas(texto, idioma);
-  const lista = tab === 'escribir' ? escritos : archivo;
+  const total = tab === 'escribir' ? lista.length + (nombre.trim() ? 1 : 0) : archivo.length;
+
+  function agregarALista() {
+    const n = nombre.trim();
+    if (!n) return;
+    setLista((l) => [...l, { nombre: n, idioma, telefono: telefono.trim() }]);
+    setNombre(''); setTelefono(''); setIdioma('es');
+    nombreRef.current?.focus();
+  }
+
+  function agregarPegado() {
+    const f = lineas(pegado);
+    if (!f.length) return;
+    setLista((l) => [...l, ...f]);
+    setPegado(''); setVerPegar(false);
+  }
 
   async function leer(file: File) {
     setMsg('');
@@ -59,19 +81,24 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
     const rows = XLSX.utils.sheet_to_json<Record<string, any>>(wb.Sheets[wb.SheetNames[0]], { defval: '' });
     const out = rows.map((r) => ({
       nombre: pick(r, ['nombre', 'name', 'invitado']),
-      idioma: pick(r, ['idioma', 'language', 'lang']) || idioma,
+      idioma: pick(r, ['idioma', 'language', 'lang']) || 'es',
       telefono: pick(r, ['telefono', 'teléfono', 'phone', 'tel', 'whatsapp', 'celular']),
     })).filter((r) => r.nombre);
     setArchivo(out);
     if (!out.length) setMsg('No encontré la columna "nombre". La primera fila debe tener: nombre, idioma, telefono.');
   }
 
-  async function agregar() {
+  async function guardar() {
+    const envio = tab === 'escribir'
+      ? [...lista, ...(nombre.trim() ? [{ nombre: nombre.trim(), idioma, telefono: telefono.trim() }] : [])]
+      : archivo;
+    if (!envio.length) return;
     setBusy(true); setMsg('');
-    const r = await importarInvitados(usuario, lista);
+    const r = await importarInvitados(usuario, envio);
     setBusy(false);
-    if (!r.ok) return setMsg('No se pudo agregar. Revisa los datos e inténtalo de nuevo.');
-    setTexto(''); setArchivo([]); if (fileRef.current) fileRef.current.value = '';
+    if (!r.ok) return setMsg('No se pudo guardar. Revisa los datos e inténtalo de nuevo.');
+    setLista([]); setNombre(''); setTelefono(''); setIdioma('es'); setArchivo([]); setVerTel(false); setVerAv(false);
+    if (fileRef.current) fileRef.current.value = '';
     setAbierto(false);
     router.refresh();
   }
@@ -90,15 +117,64 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
             </div>
 
             {tab === 'escribir' ? (
-              <>
-                <label>Un invitado por línea
-                  <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={8}
-                    placeholder={ej} />
+              <div className="dbody">
+                <label>Nombre del invitado
+                  <input ref={nombreRef} className="big" value={nombre} placeholder={ejNombre} autoComplete="off" autoCapitalize="words" enterKeyHint="next"
+                    onChange={(e) => setNombre(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
                 </label>
-                <p className="hint">Solo el nombre es obligatorio. Idioma: es o en. El teléfono es para el botón de mensaje.</p>
-              </>
+                {verTel ? (
+                  <label>Teléfono (opcional)
+                    <input type="tel" inputMode="tel" value={telefono} placeholder="+506 8888 8888" autoComplete="off" onChange={(e) => setTelefono(e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
+                  </label>
+                ) : <button type="button" className="lk" onClick={() => setVerTel(true)}>+ Teléfono</button>}
+
+                <button type="button" className="adv" aria-expanded={verAv} onClick={() => setVerAv(!verAv)}>Opciones avanzadas {verAv ? '▴' : '▾'}</button>
+                {verAv && (
+                  <div className="advbox">
+                    <span className="lab">Idioma de la invitación</span>
+                    <div className="seg" role="radiogroup">
+                      <button type="button" role="radio" aria-checked={idioma === 'es'} className={idioma === 'es' ? 'on' : ''} onClick={() => setIdioma('es')}>Español</button>
+                      <button type="button" role="radio" aria-checked={idioma === 'en'} className={idioma === 'en' ? 'on' : ''} onClick={() => setIdioma('en')}>English</button>
+                    </div>
+                    <p className="hint">Por defecto es español. Cámbialo solo si este invitado debe verla en inglés.</p>
+                  </div>
+                )}
+
+                <button type="button" className="addb" disabled={!nombre.trim()} onClick={agregarALista}>Agregar a la lista</button>
+
+                {lista.length > 0 && (
+                  <>
+                    <p className="lab">En la lista · {lista.length}</p>
+                    <ul className="enlista">
+                      {lista.map((f, i) => (
+                        <li key={i}><span>{f.nombre}</span><button type="button" aria-label={`Quitar a ${f.nombre}`} onClick={() => setLista(lista.filter((_, j) => j !== i))}>×</button></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+
+                <div className="pegar">
+                  {verPegar ? (
+                    <>
+                      <label>Un invitado por línea
+                        <textarea rows={5} value={pegado} placeholder={ejPegar} onChange={(e) => setPegado(e.target.value)} />
+                      </label>
+                      <p className="hint">Solo el nombre es obligatorio. Opcional: idioma (es o en) y teléfono, separados por coma.</p>
+                      <button type="button" className="lk" disabled={!pegado.trim()} onClick={agregarPegado}>Agregar estos a la lista</button>
+                    </>
+                  ) : (
+                    <>
+                      <p className="lab">¿Tienes la lista en otro lado?</p>
+                      <p className="hint">Pega varios nombres de una vez, uno por línea, y se agregan todos.</p>
+                      <button type="button" className="lk" onClick={() => setVerPegar(true)}>Pegar lista</button>
+                    </>
+                  )}
+                </div>
+              </div>
             ) : (
-              <>
+              <div className="dbody">
                 <div className={`drop${arrastrando ? ' on' : ''}`}
                   onDragOver={(e) => { e.preventDefault(); setArrastrando(true); }}
                   onDragLeave={() => setArrastrando(false)}
@@ -117,17 +193,13 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
                     </table>
                   </>
                 )}
-              </>
+              </div>
             )}
 
-            <label>Idioma por defecto
-              <select value={idioma} onChange={(e) => setIdioma(e.target.value)}><option value="es">Español</option><option value="en">English</option></select>
-            </label>
-            {lista.length > 0 && tab === 'escribir' && <p className="ok">{lista.length} {lista.length === 1 ? 'invitado listo' : 'invitados listos'}</p>}
             {msg && <p className="aviso err">{msg}</p>}
             <div className="dfoot">
-              <button type="button" className="btn" disabled={busy || !lista.length} onClick={agregar}>
-                {busy ? 'Agregando…' : lista.length ? `Agregar ${lista.length} ${lista.length === 1 ? 'invitado' : 'invitados'}` : 'Agregar invitados'}
+              <button type="button" className="btn" disabled={busy || !total} onClick={guardar}>
+                {busy ? 'Guardando…' : total ? `Guardar ${total} ${total === 1 ? 'invitado' : 'invitados'}` : 'Guardar invitados'}
               </button>
             </div>
           </aside>
