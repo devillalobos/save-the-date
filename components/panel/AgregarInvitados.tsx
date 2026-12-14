@@ -131,13 +131,13 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
               <div className="dbody pin">
                 <div className="dform">
                   <label>Nombre del invitado
-                    <input ref={nombreRef} className="big" value={nombre} placeholder={ejNombre} autoComplete="off" autoCapitalize="words" enterKeyHint="done"
+                    <input ref={nombreRef} className="big" name="x-invitado" value={nombre} placeholder={ejNombre} autoComplete="off" autoCorrect="off" spellCheck={false} data-form-type="other" data-lpignore="true" autoCapitalize="words" enterKeyHint="done"
                       onChange={(e) => setNombre(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
                   </label>
                   {verTel ? (
                     <label>Teléfono (opcional)
-                      <input type="tel" inputMode="tel" value={telefono} placeholder="+506 8888 8888" autoComplete="off" onChange={(e) => setTelefono(e.target.value)}
+                      <input type="tel" inputMode="tel" value={telefono} placeholder="+506 8888 8888" name="x-tel" autoComplete="off" autoCorrect="off" data-form-type="other" onChange={(e) => setTelefono(e.target.value)}
                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
                     </label>
                   ) : <button type="button" className="lk" onClick={() => setVerTel(true)}>+ Teléfono</button>}
