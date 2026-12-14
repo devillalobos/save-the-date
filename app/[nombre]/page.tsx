@@ -6,10 +6,9 @@ import { DESC } from '@/lib/site';
 
 type P = { params: Promise<{ nombre: string }> };
 
-// Cada invitado ve su nombre en la vista previa del link; estas páginas no se indexan en Google.
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const n = formatNombre((await params).nombre);
-  const title = `${n}, Andrea & Steven tienen algo que contarte`;
+// La vista previa del link no muestra el nombre del invitado; estas páginas no se indexan en Google.
+export async function generateMetadata(): Promise<Metadata> {
+  const title = 'Andrea & Steven tienen algo que contarte';
   return {
     title,
     description: DESC,
