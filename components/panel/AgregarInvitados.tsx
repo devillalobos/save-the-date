@@ -104,10 +104,7 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
 
   return (
     <>
-      <button type="button" className="btn addtop" onClick={() => setAbierto(true)}>+ Agregar invitados</button>
-      <button type="button" className="fab" aria-label="Agregar invitados" onClick={() => setAbierto(true)}>
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-      </button>
+      <button type="button" className="btn addtop" onClick={() => setAbierto(true)}>+ Agregar<span className="lg"> invitados</span></button>
       {abierto && (
         <div className="drawer-wrap" role="dialog" aria-modal="true" aria-label="Agregar invitados">
           <div className="drawer-dim" onClick={() => setAbierto(false)} />

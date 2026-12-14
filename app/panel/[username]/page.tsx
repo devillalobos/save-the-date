@@ -46,7 +46,7 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
       </section>
 
       <section data-pn="inv">
-        <div className="evtop"><span className="lab">Invitados · {guests.length}</span><AgregarInvitados usuario={ev.username} tipo={ev.tipo} /></div>
+        <div className="evtop"><h2 className="evtit">Invitados<small>{guests.length}</small></h2><AgregarInvitados usuario={ev.username} tipo={ev.tipo} /></div>
         <GuestList usuario={ev.username} tops={tops} anfitriones={ev.anfitriones} guests={guests} />
       </section>
 
