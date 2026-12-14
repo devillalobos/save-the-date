@@ -1,9 +1,16 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useRotar } from '@/lib/useRotar';
 import { importarInvitados } from '@/app/panel/actions';
 
 type Fila = { nombre: string; idioma: string; telefono: string };
+const EJEMPLOS = [
+  'Juan Pérez\nMaría Rodríguez, en\nCarlos Gómez, es, +506 8888 8888',
+  'Ana López\nLuis Hernández, es\nSofía Martínez, en, +506 7777 7777',
+  'Pedro Ramírez\nLucía Fernández, es, +506 8333 3333\nDiego Castro, en',
+  'Camila Vargas\nAndrés Morales\nValeria Jiménez, en, +506 8444 4444',
+];
 type Tab = 'escribir' | 'importar';
 
 const pick = (r: Record<string, any>, keys: string[]) => {
@@ -32,6 +39,7 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
   const [arrastrando, setArrastrando] = useState(false);
+  const ej = useRotar(EJEMPLOS, 3500, abierto && tab === 'escribir' && !texto);
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -85,7 +93,7 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
               <>
                 <label>Un invitado por línea
                   <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={8}
-                    placeholder={'John Doe\nJane Doe, en\nMark Smith, es, +506 8888 8888'} />
+                    placeholder={ej} />
                 </label>
                 <p className="hint">Solo el nombre es obligatorio. Idioma: es o en. El teléfono es para el botón de mensaje.</p>
               </>
