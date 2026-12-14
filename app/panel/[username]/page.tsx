@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import ColoresEvento from '@/components/panel/ColoresEvento';
+import PersonalizacionEditable from '@/components/panel/PersonalizacionEditable';
 import GuestList from '@/components/panel/GuestList';
 import TipoCampos from '@/components/panel/TipoCampos';
 import EliminarEvento from '@/components/panel/EliminarEvento';
@@ -53,7 +53,6 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
 
       <form action={guardarEvento} className="stack" data-pn="dat sob">
         <input type="hidden" name="username" value={ev.username} />
-        <div className="evtop" data-pn="sob"><h2 className="evtit">Personalización</h2></div>
         <DatosEditable tipo={ev.tipo} peligro={<EliminarEvento username={ev.username} invitados={guests.length} nombre={ev.anfitriones} />}>
         <div className="grid2">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
@@ -63,8 +62,7 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
           <label>País<input name="pais" defaultValue={ev.pais} required /></label>
         </div>
         </DatosEditable>
-        <div data-pn="sob"><ColoresEvento sobre={ev.color_sobre} sello={ev.color_sello} /></div>
-        <div data-pn="sob" className="guardar-bar"><BotonGuardar valor="sob" tipo={ev.tipo} titulo="Guardando la personalización" listo="Listo, personalización guardada" /></div>
+        <PersonalizacionEditable sobre={ev.color_sobre} sello={ev.color_sello} tipo={ev.tipo} />
       </form>
     </EventoShell>
   );

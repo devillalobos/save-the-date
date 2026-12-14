@@ -3,24 +3,39 @@ import { useEffect, useRef, useState } from 'react';
 import { SELLOS, SOBRES } from '@/lib/colores';
 import { recolorCanvas } from '@/lib/recolor';
 
-function Campo({ nombre, titulo, opciones, valor, set }: { nombre: string; titulo: string; opciones: { n: string; hex: string | null }[]; valor: string | null; set: (v: string | null) => void }) {
-  const preset = opciones.some((o) => o.hex === valor);
+type Op = { n: string; hex: string | null };
+// null = la foto original: olivo y dorado.
+const BASE: Record<string, string> = { Olivo: '#566236', Dorado: '#c9a24d' };
+const muestra = (o: Op) => o.hex ?? BASE[o.n] ?? '#999';
+
+function Campo({ nombre, titulo, opciones, valor, set, editando }: { nombre: string; titulo: string; opciones: Op[]; valor: string | null; set: (v: string | null) => void; editando: boolean }) {
+  const preset = opciones.find((o) => o.hex === valor);
+  const personalizado = valor !== null && !preset;
+  const actual = preset ?? (personalizado ? { n: 'Personalizado', hex: valor } : opciones[0]);
   return (
-    <fieldset className="colores">
-      <legend>{titulo}</legend>
+    <div className="pcampo">
       <input type="hidden" name={nombre} value={valor ?? ''} />
-      {opciones.map((o) => (
-        <button type="button" key={o.n} className={'op' + (valor === o.hex ? ' on' : '')} onClick={() => set(o.hex)}>{o.n}</button>
-      ))}
-      <label className={'op otro' + (valor && !preset ? ' on' : '')}>Otro
-        <input type="color" value={valor ?? '#4f5a30'} onChange={(e) => set(e.target.value)} />
-      </label>
-    </fieldset>
+      <div className="plab"><span>{titulo}</span><em>{actual.n}</em></div>
+      <div className="psw">
+        {editando ? (
+          <>
+            {opciones.map((o) => (
+              <button type="button" key={o.n} className={'pd' + (valor === o.hex ? ' on' : '')} style={{ background: muestra(o) }} aria-label={o.n} aria-pressed={valor === o.hex} onClick={() => set(o.hex)} />
+            ))}
+            <label className={'pd otro' + (personalizado ? ' on' : '')} style={personalizado ? { background: valor! } : undefined} aria-label="Otro color">
+              <input type="color" value={valor ?? '#4f5a30'} onChange={(e) => set(e.target.value)} />
+            </label>
+          </>
+        ) : (
+          <span className="pd on fija" style={{ background: personalizado ? valor! : muestra(actual) }} />
+        )}
+      </div>
+    </div>
   );
 }
 
-// Vista previa: el sobre cerrado y el sello con los colores elegidos (misma técnica que usa la invitación).
-export default function ColoresEvento({ sobre, sello }: { sobre: string | null; sello: string | null }) {
+// Vista previa arriba (el sobre cerrado y el sello con los colores elegidos, misma técnica que la invitación) y los colores debajo.
+export default function ColoresEvento({ sobre, sello, editando }: { sobre: string | null; sello: string | null; editando: boolean }) {
   const [so, setSo] = useState(sobre);
   const [se, setSe] = useState(sello);
   const cv = useRef<HTMLCanvasElement>(null);
@@ -43,12 +58,10 @@ export default function ColoresEvento({ sobre, sello }: { sobre: string | null; 
   }, [so, se, listo]);
 
   return (
-    <div className="colorgrid">
-      <div>
-        <Campo nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} />
-        <Campo nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} />
-      </div>
+    <div className="pers">
       <canvas ref={cv} className="prev" aria-label="Vista previa del sobre" />
+      <Campo nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} editando={editando} />
+      <Campo nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} editando={editando} />
     </div>
   );
 }
