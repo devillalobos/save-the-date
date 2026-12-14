@@ -57,7 +57,7 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
 
   return (
     <div ref={raiz}>
-      <header className={`evhd${sc ? ' sc' : ''}${re ? ' re' : ''}`}>
+      <header className={`evhd${sc ? ' sc' : ''}${re ? ' re' : ''}${t === 'sob' || t === 'dat' ? ' solo' : ''}`}>
         <Link href="/panel" className="evback lnk">← Eventos</Link>
         <h1 className="evnm" ref={h1}>{anfitriones}</h1>
         <p className="evsub s1">{sub} · @{username}</p>
