@@ -15,6 +15,8 @@ function partes(iso: string) {
 
 export function textos(lang: Lang, fechaIso: string) {
   const { y, m, d } = partes(fechaIso);
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  const DIA = { es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
   const p2 = (n: number) => String(n).padStart(2, '0');
   const yy = String(y).slice(2);
   if (lang === 'en')
@@ -38,6 +40,9 @@ export function textos(lang: Lang, fechaIso: string) {
       cal: 'Add to calendar',
       cardFecha: `${MES.en[m - 1]} ${ord(d)}, ${y}`,
       nos: 'We’re getting married',
+      rQue: 'What', rCuando: 'When', rDonde: 'Where',
+      rBoda: (a: string, b: string) => `${a} & ${b}’s wedding`,
+      rFecha: `${DIA.en[wd]}, ${MES.en[m - 1]} ${d}, ${y}`,
       cardLinea: (lugar: string) => `${p2(m)} · ${p2(d)} · ${y} — ${lugar}`,
       musica: 'Music',
       y: 'and',
@@ -65,6 +70,9 @@ export function textos(lang: Lang, fechaIso: string) {
     cal: 'Agregar al calendario',
     cardFecha: `${d} de ${MES.es[m - 1]} de ${y}`,
     nos: 'Nos casamos',
+    rQue: 'Qué', rCuando: 'Cuándo', rDonde: 'Dónde',
+    rBoda: (a: string, b: string) => `Boda de ${a} & ${b}`,
+    rFecha: `${DIA.es[wd][0].toUpperCase() + DIA.es[wd].slice(1)} ${d} de ${MES.es[m - 1]} de ${y}`,
     cardLinea: (lugar: string) => `${d} · ${p2(m)} · ${y} — ${lugar}`,
     musica: 'Música',
     y: 'y',

@@ -36,6 +36,6 @@ ${sec(A, `<span class="cap">${t.boda}</span>${ORN}${hw(ev.novia)}${hwSvg('&', 'h
 ${sec((t.diaMes.match(/[A-Za-zÁÉÍÓÚáéíóú]{3,}/)?.[0][0] || 'M').toUpperCase(), `<span class="cap">${t.acomp}</span>${ORN}${hw(t.diaMes)}<span class="serif" style="font-size:clamp(28px,8vw,40px)">${year}</span>`)}
 ${sec(ev.lugar[0], `<span class="cap">${t.celebrar}</span>${ORN}${hw(ev.lugar)}<span class="small">${t.nota}</span>`)}
 ${sec('∞', `<span class="cap">${t.faltan}</span>${ORN}<div id="cd" style="display:flex;gap:clamp(14px,5vw,34px);margin:14px 0 6px"></div><span class="small">${t.si}</span>`)}
-${sec(B, `<span class="cap">${t.std}</span>${hw(t.corta)}<div class="line"></div><span class="cap" style="letter-spacing:.22em">${t.formal}</span><a class="btn" id="cal" href="/evento.ics?lang=${lang}" data-g="${esc(gcal(ev, t, url))}">${t.cal}</a>`)}
+${sec(B, `<span class="cap">${t.std}</span>${hwSvg(t.corta, 'hw hwsm')}<dl class="recap"><div><dt>${t.rQue}</dt><dd>${esc(t.rBoda(ev.novia, ev.novio))}</dd></div><div><dt>${t.rCuando}</dt><dd>${t.rFecha}</dd></div><div><dt>${t.rDonde}</dt><dd>${esc(ev.lugar)}, ${esc(ev.pais)}</dd></div></dl><span class="cap" style="letter-spacing:.22em">${t.formal}</span><a class="btn" id="cal" href="/evento.ics?lang=${lang}" data-g="${esc(gcal(ev, t, url))}">${t.cal}</a>`)}
 </div><div id="ih">${t.swipe}</div></main>`;
 }
