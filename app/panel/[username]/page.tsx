@@ -52,6 +52,8 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
 
       <form action={guardarEvento} className="stack" data-pn="dat sob">
         <input type="hidden" name="username" value={ev.username} />
+        <div className="evtop" data-pn="dat"><h2 className="evtit">Datos</h2></div>
+        <div className="evtop" data-pn="sob"><h2 className="evtit">Personalización</h2></div>
         <div className="grid2" data-pn="dat">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
           <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} min={ev.fecha >= mananaCR() ? mananaCR() : undefined} required />{ev.fecha >= mananaCR() && <span className="hint">Solo desde mañana en adelante</span>}</label>
