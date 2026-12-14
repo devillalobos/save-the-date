@@ -331,4 +331,27 @@
 .panel fieldset.datosfs{border:0;margin:0;padding:0;min-width:0}
 .panel fieldset.datosfs:disabled input,.panel fieldset.datosfs:disabled select{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;border-bottom-color:var(--rule);-webkit-appearance:none;appearance:none;background:transparent}
 .panel fieldset.datosfs:disabled .hint{display:none}
-.panel fieldset.datosfs + .btn{margin-top:24px}
+
+/* Datos y Personalización: aire bajo el título, guardar grande y zona de peligro */
+.panel fieldset.datosfs{padding-top:16px}
+.panel .evtabs [data-pn=sob]:not(.evtop):not(.guardar-bar){padding-top:16px}
+.panel .guardar-bar{position:sticky;bottom:0;z-index:10;background:var(--paper);padding:12px 0;margin-top:20px;border-top:1px solid var(--rule)}
+.panel .btn.guardar{display:block;box-sizing:border-box;width:100%;text-align:center;padding:16px}
+@media (max-width:820px){.panel .guardar-bar{bottom:calc(max(0px,env(safe-area-inset-bottom) - 12px) + 52px)}}
+.panel .dz{margin:36px 0 8px}
+.panel .dz-lab{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a2f1d;margin:0 0 8px}
+.panel .dz-box{border:1px solid #8a2f1d;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel .dz-box h3{font:400 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+.panel .dz-box p{font:400 13px/1.5 Inter,system-ui,sans-serif;color:var(--mut);margin:0}
+.panel .btn.dz-btn{box-sizing:border-box;background:transparent;color:#8a2f1d;border:1px solid #8a2f1d;padding:12px 16px;font:500 11px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;align-self:flex-start}
+@media (min-width:821px){.panel .dz-box{flex-direction:row;justify-content:space-between;align-items:center}}
+.panel .mdl-wrap{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.panel .mdl-dim{position:absolute;inset:0;background:#2a2a20aa}
+.panel .mdl{position:relative;width:min(440px,100%);background:var(--paper);border:1px solid var(--ink);padding:22px 20px 18px;max-height:100%;overflow:auto}
+.panel .mdl h3{font:300 28px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 12px}
+.panel .mdl-warn{background:#8a2f1d14;border:1px solid #8a2f1d55;color:#6d2415;font:400 13px/1.5 Inter,system-ui,sans-serif;padding:10px 12px;margin:0 0 6px}
+.panel .mdl .guardar{margin-top:20px}
+.panel .mdl .btn.rojo{background:#8a2f1d;color:#efe8da}
+.panel .mdl-x{display:block;margin:16px auto 0;text-align:center}
+.panel .mdl label{text-transform:none;letter-spacing:.01em;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);margin-top:14px}
+.panel .mdl label b{font:600 13px ui-monospace,Menlo,monospace;background:#2a2a2014;padding:1px 6px;text-transform:none;letter-spacing:0}

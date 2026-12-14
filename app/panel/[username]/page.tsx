@@ -54,7 +54,7 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
       <form action={guardarEvento} className="stack" data-pn="dat sob">
         <input type="hidden" name="username" value={ev.username} />
         <div className="evtop" data-pn="sob"><h2 className="evtit">Personalización</h2></div>
-        <DatosEditable>
+        <DatosEditable peligro={<EliminarEvento username={ev.username} invitados={guests.length} nombre={ev.anfitriones} />}>
         <div className="grid2">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
           <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} min={ev.fecha >= mananaCR() ? mananaCR() : undefined} required />{ev.fecha >= mananaCR() && <span className="hint">Solo desde mañana en adelante</span>}</label>
@@ -64,9 +64,8 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
         </div>
         </DatosEditable>
         <div data-pn="sob"><ColoresEvento sobre={ev.color_sobre} sello={ev.color_sello} /></div>
-        <div data-pn="sob"><button className="btn" name="t" value="sob">Guardar cambios</button></div>
+        <div data-pn="sob" className="guardar-bar"><button className="btn guardar" name="t" value="sob">Guardar cambios</button></div>
       </form>
-      <section data-pn="dat"><EliminarEvento username={ev.username} invitados={guests.length} /></section>
     </EventoShell>
   );
 }
