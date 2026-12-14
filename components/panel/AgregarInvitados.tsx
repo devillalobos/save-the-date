@@ -37,6 +37,8 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
   const [abierto, setAbierto] = useState(false);
   const [tab, setTab] = useState<Tab>('escribir');
   const [lista, setLista] = useState<Fila[]>([]);
+  const listaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const el = listaRef.current; if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' }); }, [lista.length]);
   const [nombre, setNombre] = useState('');
   const [telefono, setTelefono] = useState('');
   const [idioma, setIdioma] = useState('es');
@@ -170,13 +172,13 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
                   )}
                 </div>
 
-                {/* La lista tiene su propio espacio y su propio scroll: el formulario de arriba nunca se mueve. El último agregado va primero. */}
+                {/* La lista tiene su propio espacio y su propio scroll: el formulario de arriba nunca se mueve. Cada nombre nuevo entra al final y la lista baja sola hasta él: lo ya escrito no se mueve. */}
                 {lista.length > 0 && (
-                  <div className="dlist">
+                  <div className="dlist" ref={listaRef}>
                     <p className="lab">En la lista · {lista.length}</p>
                     <ul className="enlista">
-                      {lista.map((f, i) => ({ f, i })).reverse().map(({ f, i }) => (
-                        <li key={i}><span>{f.nombre}</span><button type="button" aria-label={`Quitar a ${f.nombre}`} onClick={() => setLista(lista.filter((_, j) => j !== i))}>×</button></li>
+                      {lista.map((f, i) => (
+                        <li key={`${i}-${f.nombre}`}><span>{f.nombre}</span><button type="button" aria-label={`Quitar a ${f.nombre}`} onClick={() => setLista(lista.filter((_, j) => j !== i))}>×</button></li>
                       ))}
                     </ul>
                   </div>
