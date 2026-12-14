@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { createPortal } from 'react-dom';
 import { useRotar } from '@/lib/useRotar';
 import { importarInvitados } from '@/app/panel/actions';
 import Guardando, { type EstadoGuardado } from './Guardando';
@@ -20,6 +21,9 @@ const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: string; tipo?: string }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
+  const [host, setHost] = useState<HTMLElement | null>(null); // el panel: ahí se dibuja el cajón, fuera de la barra fija
+  const btnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setHost((btnRef.current?.closest('.panel') as HTMLElement | null) ?? document.body); }, []);
   const [tab, setTab] = useState<Tab>('escribir');
   const [lista, setLista] = useState<Fila[]>([]);
   const [nombre, setNombre] = useState('');
@@ -104,8 +108,8 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
 
   return (
     <>
-      <button type="button" className="btn addtop" onClick={() => setAbierto(true)}>+ Agregar<span className="lg"> invitados</span></button>
-      {abierto && (
+      <button ref={btnRef} type="button" className="btn addtop" onClick={() => setAbierto(true)}>+ Agregar<span className="lg"> invitados</span></button>
+      {abierto && host && createPortal(
         <div className="drawer-wrap" role="dialog" aria-modal="true" aria-label="Agregar invitados">
           <div className="drawer-dim" onClick={() => setAbierto(false)} />
           <aside className="drawer">
@@ -224,7 +228,8 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
             </div>
           </aside>
           {guardado && <Guardando estado={guardado.estado} tipo={tipo} n={guardado.n} />}
-        </div>
+        </div>,
+        host,
       )}
     </>
   );
