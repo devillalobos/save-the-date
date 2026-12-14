@@ -46,7 +46,19 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
   useEffect(() => { if (sc) setRe(true); }, [sc]);
 
   const tRef = useRef<Tab>(inicial);
+  const primera = useRef(true);
   const [dir, setDir] = useState<'' | 'd' | 'i'>('');
+  // El contenido de la pestaña nueva entra deslizándose desde el lado hacia el que te mueves (con JS, para que funcione igual en todos los navegadores).
+  useLayoutEffect(() => {
+    if (primera.current) { primera.current = false; return; }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const px = dir === 'i' ? -36 : 36;
+    raiz.current?.querySelectorAll<HTMLElement>('.evtabs [data-pn]').forEach((el) => {
+      if (el.offsetParent === null) return;
+      el.animate([{ opacity: 0, transform: `translateX(${px}px)` }, { opacity: 1, transform: 'translateX(0)' }], { duration: 340, easing: 'cubic-bezier(.23,1,.32,1)' });
+    });
+  }, [t]);
+
   const ir = (k: Tab) => {
     if (k !== tRef.current) setDir(TABS.findIndex((x) => x.k === k) > TABS.findIndex((x) => x.k === tRef.current) ? 'd' : 'i'); // el contenido entra desde el lado hacia el que te mueves
     tRef.current = k;
@@ -76,7 +88,7 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
           </button>
         ))}
       </nav>
-      <div className="evtabs" data-t={t} data-dir={dir}>{children}</div>
+      <div className="evtabs" data-t={t}>{children}</div>
     </div>
   );
 }
