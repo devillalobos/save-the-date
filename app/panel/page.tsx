@@ -2,6 +2,7 @@ import Link from 'next/link';
 import NuevoEvento from '@/components/panel/NuevoEvento';
 import { TIPO_INFO } from '@/lib/tipos';
 import { createClient } from '@/lib/supabase/server';
+import { esperarMinimo } from '@/lib/panelEvento';
 import { salir } from './actions';
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -10,8 +11,10 @@ const invitados = (n: number) => (n === 0 ? 'Sin invitados' : n === 1 ? '1 invit
 
 export default async function Eventos({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   const { e } = await searchParams;
+  const inicio = Date.now();
   const sb = await createClient();
   const { data: eventos } = await sb.from('events').select('username,tipo,anfitriones,fecha,lugar,guests(id)').order('created_at');
+  await esperarMinimo(inicio);
   const hay = !!eventos?.length;
   return (
     <main>
