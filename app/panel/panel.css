@@ -106,7 +106,7 @@
 .panel .lab{font:500 10px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:26px 0 4px}
 .panel ul.enlista{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .panel ul.enlista li{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule);font-size:23px}
-.panel ul.enlista button{all:unset;cursor:pointer;font:500 20px Inter,system-ui,sans-serif;color:var(--mut);padding:4px 10px;margin-right:-10px}
+.panel ul.enlista li>button{all:unset;cursor:pointer;font:500 20px Inter,system-ui,sans-serif;color:var(--mut);padding:4px 10px;margin-right:-10px}
 .panel .pegar{margin-top:30px;border-top:1px solid var(--rule);padding-top:4px}
 .panel .drop{border:1px dashed var(--ink);background:#f5f0e5;padding:40px 20px;text-align:center;font-size:22px;cursor:pointer}
 .panel .drop.on{border-color:var(--olive);background:#ece5d3}
@@ -279,3 +279,24 @@
 .panel .dbody.pin .dlist ul.enlista{width:100%}
 .panel .dbody.pin .dlist ul.enlista button{margin-right:0;padding:4px 0 4px 14px}
 .panel .dbody.pin .dlist ul.enlista li span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Agregar invitados en dos pasos: escribir y revisar */
+.panel .drawer .dbody{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px}
+.panel .nrow{position:relative;display:block}
+.panel .nrow input.big{padding-right:48px;box-sizing:border-box;width:100%}
+.panel .plus{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;right:0;bottom:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--olive);color:var(--olive);display:flex;align-items:center;justify-content:center;font:300 24px/1 Inter,system-ui,sans-serif}
+.panel .plus:active{background:var(--olive);color:var(--paper)}
+.panel .hint.tip{margin:8px 0 0}
+.panel .lab.agr{margin-top:26px}
+.panel .lk.back{margin-top:6px}
+.panel .revt{font:300 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:14px 0 4px}
+.panel ul.enlista.rev{margin-top:12px}
+.panel ul.enlista.rev li{padding:0;align-items:stretch}
+.panel ul.enlista.rev li>button.rvfila{all:unset;cursor:pointer;flex:1;min-width:0;display:block;padding:11px 0;box-sizing:border-box;color:var(--ink)}
+.panel ul.enlista.rev .rvfila span{display:block;font-size:23px;overflow:hidden;text-overflow:ellipsis}
+.panel ul.enlista.rev .rvfila small{display:block;font:400 12px Inter,system-ui,sans-serif;letter-spacing:.04em;color:var(--mut);margin-top:2px}
+.panel ul.enlista.rev li>button.qx{all:unset;cursor:pointer;align-self:center;font:500 20px Inter,system-ui,sans-serif;color:var(--mut);padding:8px 0 8px 14px;margin:0}
+.panel ul.enlista.rev li.ed{display:block;padding:14px 0}
+.panel .edit input{display:block;width:100%;box-sizing:border-box;margin:0 0 12px}
+.panel .edit input.big{font-size:24px}
+.panel .edit .seg{margin-bottom:4px}
