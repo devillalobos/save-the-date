@@ -18,11 +18,12 @@ export default async function Evento({ params, searchParams }: { params: Promise
   const { username } = await params;
   const { e, g } = await searchParams;
   const sb = await createClient();
-  const { data: ev } = await sb.from('events').select('*').eq('username', username).maybeSingle();
+  // Una sola consulta (evento + invitados + visitas) en vez de dos seguidas: abre más rápido.
+  const { data: ev } = await sb.from('events')
+    .select('*, guests(id,code,nombre,idioma,telefono,created_at,visits(opened_at),calendar_adds(id))')
+    .eq('username', username).maybeSingle();
   if (!ev) notFound();
-  const { data: gs } = await sb.from('guests')
-    .select('id,code,nombre,idioma,telefono,created_at,visits(opened_at),calendar_adds(id)')
-    .eq('event_id', ev.id).order('created_at');
+  const gs = [...(ev.guests ?? [])].sort((a: any, b: any) => String(a.created_at).localeCompare(String(b.created_at)));
 
   const guests = (gs ?? []).map((x: any) => {
     const v: string[] = (x.visits ?? []).map((r: any) => r.opened_at).sort();
