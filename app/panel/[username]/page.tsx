@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import ColoresEvento from '@/components/panel/ColoresEvento';
 import GuestList from '@/components/panel/GuestList';
 import TipoCampos from '@/components/panel/TipoCampos';
+import EliminarEvento from '@/components/panel/EliminarEvento';
 import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import { esPlural, TIPO_INFO, type Tipo } from '@/lib/tipos';
 import { textos } from '@/lib/i18n';
@@ -63,6 +64,8 @@ export default async function Evento({ params, searchParams }: { params: Promise
 
       <div className="hrow h2row"><h2>Invitados</h2><AgregarInvitados usuario={ev.username} /></div>
       <GuestList usuario={ev.username} tops={tops} anfitriones={ev.anfitriones} guests={guests} />
+
+      <EliminarEvento username={ev.username} invitados={guests.length} />
     </main>
   );
 }

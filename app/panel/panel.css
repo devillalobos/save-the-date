@@ -115,3 +115,11 @@
 .panel .dfoot{padding:14px 0 max(20px,env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--paper)}
 .panel .dfoot .btn{width:100%;text-align:center;padding:16px}
 @media (max-width:640px){.panel .drawer{width:100vw;padding:18px 20px 0}.panel .drawer-dim{display:none}}
+
+/* Eliminar evento */
+.panel .peligro{margin:80px 0 60px;border-top:1px solid var(--rule);padding-top:24px}
+.panel .peligro p{font-size:20px;line-height:1.45;max-width:520px}
+.panel .peligro .acciones{display:flex;gap:22px;align-items:center}
+.panel .lk.rojo{color:#8a2f1d;border-bottom-color:#8a2f1d;margin-top:0}
+.panel .btn.rojo{background:#8a2f1d}
+.panel .btn.rojo:disabled{opacity:.35;cursor:default}

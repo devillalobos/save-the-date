@@ -102,3 +102,12 @@ export async function borrarInvitado(username: string, guestId: string) {
   await sb.from('guests').delete().eq('id', guestId); // RLS: solo invitados de tus eventos
   redirect(`/panel/${username}`);
 }
+
+export async function borrarEvento(f: FormData) {
+  const username = txt(f, 'username');
+  if (txt(f, 'confirmar') !== username) err(`/panel/${username}`, 'Escribe el usuario del evento para confirmar');
+  const sb = await createClient();
+  const { data, error } = await sb.from('events').delete().eq('username', username).select('id'); // RLS: solo eventos tuyos; borra invitados, visitas y calendario en cascada
+  if (error || !data?.length) err(`/panel/${username}`, 'No se pudo eliminar el evento');
+  redirect('/panel');
+}
