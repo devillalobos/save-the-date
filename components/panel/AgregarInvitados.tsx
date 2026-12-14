@@ -9,26 +9,11 @@ type Fila = { nombre: string; idioma: string; telefono: string };
 type Tab = 'escribir' | 'importar';
 
 const NOMBRES = ['Juan Pérez', 'María Rodríguez', 'Carlos Gómez', 'Ana López', 'Luis Hernández', 'Sofía Martínez', 'Camila Vargas', 'Diego Castro'];
-const PEGAR = [
-  'Juan Pérez\nMaría Rodríguez, en\nCarlos Gómez, es, +506 8888 8888',
-  'Ana López\nLuis Hernández, es\nSofía Martínez, en, +506 7777 7777',
-];
-
 const pick = (r: Record<string, any>, keys: string[]) => {
   for (const k of Object.keys(r)) if (keys.includes(k.trim().toLowerCase())) return String(r[k] ?? '').trim();
   return '';
 };
 const esIdioma = (s: string) => /^(es|en|español|espanol|spanish|english|ingl)/i.test(s.trim());
-
-// Una línea por invitado: "Nombre, idioma, teléfono". Solo el nombre es obligatorio.
-function lineas(texto: string): Fila[] {
-  return texto.split('\n').map((l) => {
-    const [nombre = '', ...resto] = l.split(',').map((x) => x.trim());
-    let idioma = 'es', telefono = '';
-    for (const x of resto) { if (esIdioma(x)) idioma = x; else if (/^\+?[\d\s()-]{6,}$/.test(x)) telefono = x; }
-    return { nombre, idioma, telefono };
-  }).filter((f) => f.nombre);
-}
 
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -44,8 +29,6 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
   const [idioma, setIdioma] = useState('es');
   const [verTel, setVerTel] = useState(false);
   const [verAv, setVerAv] = useState(false);
-  const [verPegar, setVerPegar] = useState(false);
-  const [pegado, setPegado] = useState('');
   const [archivo, setArchivo] = useState<Fila[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
@@ -54,7 +37,6 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
   const fileRef = useRef<HTMLInputElement>(null);
   const nombreRef = useRef<HTMLInputElement>(null);
   const ejNombre = useRotar(NOMBRES, 3200, abierto && tab === 'escribir' && !nombre);
-  const ejPegar = useRotar(PEGAR, 3500, verPegar && !pegado);
 
   useEffect(() => {
     if (!abierto) return;
@@ -71,13 +53,6 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
     setLista((l) => [...l, { nombre: n, idioma, telefono: telefono.trim() }]);
     setNombre(''); setTelefono(''); setIdioma('es');
     nombreRef.current?.focus();
-  }
-
-  function agregarPegado() {
-    const f = lineas(pegado);
-    if (!f.length) return;
-    setLista((l) => [...l, ...f]);
-    setPegado(''); setVerPegar(false);
   }
 
   async function leer(file: File) {
@@ -158,18 +133,6 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
 
                   {/* onPointerDown: el botón no le quita el foco al campo, así el teclado no se cierra y se abre en cada invitado */}
                   <button type="button" className="addb" disabled={!nombre.trim()} onPointerDown={(e) => e.preventDefault()} onClick={agregarALista}>Agregar a la lista</button>
-
-                  {verPegar ? (
-                    <div className="pegar">
-                      <label>Un invitado por línea
-                        <textarea rows={4} value={pegado} placeholder={ejPegar} onChange={(e) => setPegado(e.target.value)} />
-                      </label>
-                      <p className="hint">Solo el nombre es obligatorio. Opcional: idioma (es o en) y teléfono, separados por coma.</p>
-                      <button type="button" className="lk" disabled={!pegado.trim()} onClick={agregarPegado}>Agregar estos a la lista</button>
-                    </div>
-                  ) : (
-                    <button type="button" className="lk" onClick={() => setVerPegar(true)}>Pegar una lista</button>
-                  )}
                 </div>
 
                 {/* La lista tiene su propio espacio y su propio scroll: el formulario de arriba nunca se mueve. Cada nombre nuevo entra al final y la lista baja sola hasta él: lo ya escrito no se mueve. */}
