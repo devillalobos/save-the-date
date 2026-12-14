@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { cookies, headers } from 'next/headers';
 import Experience from '@/components/Experience';
-import { evento } from './evento';
+import { evento, type Evento } from './evento';
 import { elegirLang, textos, type Lang } from './i18n';
 import { buildMarkup } from './markup';
 import { nameSvg } from './nameSvg';
@@ -10,18 +10,19 @@ import { SITE_URL } from './site';
 
 export type SP = Promise<{ lang?: string }>;
 
-export async function langDe(sp: SP): Promise<Lang> {
+// pref: idioma del invitado (gana sobre la cookie, pero no sobre ?lang=)
+export async function langDe(sp: SP, pref?: string | null): Promise<Lang> {
   const q = (await sp).lang;
-  const c = (await cookies()).get('lang')?.value;
+  const c = pref ? null : (await cookies()).get('lang')?.value;
   const a = (await headers()).get('accept-language');
-  return elegirLang(q, c, a);
+  return elegirLang(q ?? pref, c, a);
 }
 
-export async function meta(sp: SP, invitado: boolean): Promise<Metadata> {
-  const lang = await langDe(sp);
-  const t = textos(lang, evento.fecha);
-  const title = t.titulo(evento.novia, evento.novio);
-  const description = t.desc(evento.novia, evento.novio, evento.lugar, evento.pais);
+export async function meta(sp: SP, invitado: boolean, ev: Evento = evento, pref?: string | null): Promise<Metadata> {
+  const lang = await langDe(sp, pref);
+  const t = textos(lang, ev.fecha, ev.tipo, ev.anfitriones);
+  const title = t.titulo(ev.anfitriones);
+  const description = t.desc(ev.anfitriones, ev.lugar, ev.pais);
   return {
     title,
     description,
@@ -32,14 +33,25 @@ export async function meta(sp: SP, invitado: boolean): Promise<Metadata> {
   };
 }
 
-export async function Pagina({ sp, slug }: { sp: SP; slug?: string }) {
-  const lang = await langDe(sp);
-  const t = textos(lang, evento.fecha);
-  const n = formatNombre(slug);
+type Props = {
+  sp: SP;
+  slug?: string;                      // /[nombre]: el nombre sale del slug
+  ev?: Evento;                        // evento (por defecto, el de Andrea y Steven)
+  nombre?: string;                    // plataforma: nombre exacto del invitado, con tildes
+  pref?: string | null;               // idioma del invitado
+  track?: { u: string; c: string };   // plataforma: registrar visita y calendario
+};
+
+export async function Pagina({ sp, slug, ev = evento, nombre, pref, track }: Props) {
+  const lang = await langDe(sp, pref);
+  const t = textos(lang, ev.fecha, ev.tipo, ev.anfitriones);
+  const n = nombre ?? formatNombre(slug);
   const cfg = {
     swipe: t.swipe, hold: t.hold, pull: t.pull, units: t.units,
-    pareja: `${evento.novia} & ${evento.novio}`, cardFecha: t.cardFecha, fecha: evento.fecha,
-    std: t.std, nos: t.nos, cardLinea: t.cardLinea(evento.lugar),
+    pareja: ev.anfitriones, cardFecha: t.cardFecha, fecha: ev.fecha,
+    std: t.std, nos: ev.titulo?.trim() || t.nos, cardLinea: t.cardLinea(ev.lugar),
+    sobre: ev.sobre ?? null, sello: ev.sello ?? null, track: track ?? null,
   };
-  return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(evento, t, lang, SITE_URL + '/')} cfg={cfg} />;
+  const url = track ? `${SITE_URL}/@${track.u}` : SITE_URL + '/';
+  return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(ev, t, lang, url)} cfg={cfg} />;
 }

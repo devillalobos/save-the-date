@@ -6,7 +6,7 @@ import { SITE_URL } from '@/lib/site';
 export function GET(req: Request) {
   const u = new URL(req.url);
   const lang = elegirLang(u.searchParams.get('lang'), null, req.headers.get('accept-language'));
-  const t = textos(lang, evento.fecha);
+  const t = textos(lang, evento.fecha, evento.tipo, evento.anfitriones);
   const d = evento.fecha.slice(0, 10).replace(/-/g, '');
   const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
@@ -19,11 +19,11 @@ export function GET(req: Request) {
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${d}`,
     `DTEND;VALUE=DATE:${n}`,
-    `SUMMARY:${esc(`${evento.novia} & ${evento.novio} · ${t.std}`)}`,
+    `SUMMARY:${esc(`${evento.anfitriones} · ${t.std}`)}`,
     `LOCATION:${esc(`${evento.lugar}, ${evento.pais}`)}`,
     `DESCRIPTION:${esc(`${t.formal}.\n${url}`)}`,
     `URL:${url}`,
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`${evento.novia} & ${evento.novio}`)}`, 'TRIGGER:-P7D', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(evento.anfitriones)}`, 'TRIGGER:-P7D', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');
   return new Response(body, {
