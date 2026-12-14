@@ -6,6 +6,7 @@ import { elegirLang, textos, type Lang } from './i18n';
 import { buildMarkup } from './markup';
 import { nameSvg } from './nameSvg';
 import { formatNombre } from './nombre';
+import { SITE_URL } from './site';
 
 export type SP = Promise<{ lang?: string }>;
 
@@ -39,5 +40,5 @@ export async function Pagina({ sp, slug }: { sp: SP; slug?: string }) {
     swipe: t.swipe, hold: t.hold, pull: t.pull, units: t.units,
     pareja: `${evento.novia}  &  ${evento.novio}`, cardFecha: t.cardFecha, fecha: evento.fecha,
   };
-  return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(evento, t, lang)} cfg={cfg} />;
+  return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(evento, t, lang, SITE_URL + '/')} cfg={cfg} />;
 }

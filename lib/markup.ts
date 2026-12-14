@@ -12,19 +12,15 @@ const hw = (t: string) => {
   return hwSvg(t, long ? 'hw hwlong' : 'hw');
 };
 
-function ics(ev: Evento, t: Textos) {
+function gcal(ev: Evento, t: Textos, url: string) {
   const d = ev.fecha.slice(0, 10).replace(/-/g, '');
-  const next = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
-  const body = [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//saveourdate//ES', 'BEGIN:VEVENT',
-    `UID:${ev.slug}@saveourdate`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`,
-    `SUMMARY:${ev.novia} & ${ev.novio}`, `LOCATION:${ev.lugar}, ${ev.pais}`, `DESCRIPTION:${t.std}`,
-    'END:VEVENT', 'END:VCALENDAR',
-  ].join('\r\n');
-  return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(body);
+  const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${ev.novia} & ${ev.novio} · ${t.std}`, dates: `${d}/${n}`, location: `${ev.lugar}, ${ev.pais}`, details: `${t.formal}.
+${url}` });
+  return 'https://calendar.google.com/calendar/render?' + p.toString();
 }
 
-export function buildMarkup(ev: Evento, t: Textos, lang: Lang) {
+export function buildMarkup(ev: Evento, t: Textos, lang: Lang, url: string) {
   const A = ev.novia[0], B = ev.novio[0];
   const mono = `<span class="mono">${esc(A)} <i>&amp;</i> ${esc(B)}</span>`;
   const sec = (wm: string, inner: string) => `<section class="sec"><div class="fr"></div>${mono}<span class="wm">${esc(wm)}</span><div class="rv">${inner}</div></section>`;
@@ -40,6 +36,6 @@ ${sec(A, `<span class="cap">${t.boda}</span>${ORN}${hw(ev.novia)}${hwSvg('&', 'h
 ${sec((t.diaMes.match(/[A-Za-zÁÉÍÓÚáéíóú]{3,}/)?.[0][0] || 'M').toUpperCase(), `<span class="cap">${t.acomp}</span>${ORN}${hw(t.diaMes)}<span class="serif" style="font-size:clamp(28px,8vw,40px)">${year}</span>`)}
 ${sec(ev.lugar[0], `<span class="cap">${t.celebrar}</span>${ORN}${hw(ev.lugar)}<span class="small">${t.nota}</span>`)}
 ${sec('∞', `<span class="cap">${t.faltan}</span>${ORN}<div id="cd" style="display:flex;gap:clamp(14px,5vw,34px);margin:14px 0 6px"></div><span class="small">${t.si}</span>`)}
-${sec(B, `<span class="cap">${t.std}</span>${hw(t.corta)}<div class="line"></div><span class="cap" style="letter-spacing:.22em">${t.formal}</span><a class="btn" href="${ics(ev, t)}" download="${ev.slug}.ics">${t.cal}</a>`)}
+${sec(B, `<span class="cap">${t.std}</span>${hw(t.corta)}<div class="line"></div><span class="cap" style="letter-spacing:.22em">${t.formal}</span><a class="btn" id="cal" href="/evento.ics?lang=${lang}" data-g="${esc(gcal(ev, t, url))}">${t.cal}</a>`)}
 </div><div id="ih">${t.swipe}</div></main>`;
 }
