@@ -32,7 +32,6 @@ export function buildMarkup(ev: Evento, t: Textos, lang: Lang, url: string) {
 <div class="ui" id="hint">${t.swipe}</div>
 <main id="inv"><div id="track">
 <section class="sec" id="s1"><img id="s1img" alt="${esc(`${t.std}, ${ev.novia} & ${ev.novio}, ${t.cardFecha}`)}" style="position:absolute;left:0;top:0;width:0;height:0;max-width:none"></section>
-${sec(A, `<span class="cap">${t.boda}</span>${ORN}${hw(ev.novia)}${hwSvg('&', 'hw hwy')}${hw(ev.novio)}`)}
 ${sec((t.diaMes.match(/[A-Za-zÁÉÍÓÚáéíóú]{3,}/)?.[0][0] || 'M').toUpperCase(), `<span class="cap">${t.acomp}</span>${ORN}${hw(t.diaMes)}<span class="serif" style="font-size:clamp(28px,8vw,40px)">${year}</span>`)}
 ${sec(ev.lugar[0], `<span class="cap">${t.celebrar}</span>${ORN}${hw(ev.lugar)}<span class="small">${t.nota}</span>`)}
 ${sec('∞', `<span class="cap">${t.faltan}</span>${ORN}<div id="cd" style="display:flex;gap:clamp(14px,5vw,34px);margin:14px 0 6px"></div><span class="small">${t.si}</span>`)}
