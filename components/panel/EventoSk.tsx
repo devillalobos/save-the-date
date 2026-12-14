@@ -18,7 +18,7 @@ export default function EventoSk() {
         {TABS.map((x, i) => (<button key={x.k} type="button" aria-selected={i === 0} tabIndex={-1}><Icono>{x.i}</Icono><span>{x.n}</span></button>))}
       </nav>
       <section className="cifras">
-        {['invitados', 'abrieron su sobre', 'agregaron al calendario'].map((t) => (<div key={t}><b><span className="sk sk-nb">00</span></b><span>{t}</span></div>))}
+        {['invitados', 'abiertos', 'calendario'].map((t) => (<div key={t}><b><span className="sk sk-nb">00</span></b><span>{t}</span></div>))}
       </section>
       <div className="sk-lista">
         {[0, 1, 2].map((i) => (<div key={i} className="sk-fila"><div className="sk sk-t" /><div className="sk sk-l corto" /></div>))}

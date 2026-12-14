@@ -55,7 +55,7 @@ export default function PanelShell({ children }: { children: React.ReactNode }) 
   const prog = Math.min(1, tirando / UMBRAL);
   return (
     <div className="panel" ref={raiz}>
-      <div className="pull-body" ref={cuerpo} style={{ transform: tirando ? `translateY(${tirando}px)` : undefined, transition: est.current.activo ? 'none' : undefined }}>
+      <div className="pull-body" ref={cuerpo} style={{ top: tirando || undefined, transition: est.current.activo ? 'none' : undefined }}>
         <div className="pull-ind" aria-hidden="true" style={{ opacity: recargando ? 1 : prog }}>
           <svg viewBox="0 0 24 24" width="26" height="26" className={recargando ? 'gira' : ''} style={recargando ? undefined : { transform: `rotate(${prog * 270}deg)` }}>
             <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="42 60" />

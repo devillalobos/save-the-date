@@ -29,8 +29,8 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
       <section data-pn="res">
         <div className="cifras">
           <div><b>{guests.length}</b><span>invitados</span></div>
-          <div><b>{abiertos}</b><span>abrieron su sobre</span></div>
-          <div><b>{cal}</b><span>agregaron al calendario</span></div>
+          <div><b>{abiertos}</b><span>abiertos</span></div>
+          <div><b>{cal}</b><span>calendario</span></div>
         </div>
         {guests.length === 0 && <p className="mut">Aún no hay invitados. Agrégalos en la pestaña Invitados.</p>}
         {guests.length > 0 && sin.length === 0 && <p className="mut">Todos abrieron su sobre.</p>}
