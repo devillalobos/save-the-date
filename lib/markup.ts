@@ -29,8 +29,7 @@ export function buildMarkup(ev: Evento, t: Textos, lang: Lang) {
   const mono = `<span class="mono">${esc(A)} <i>&amp;</i> ${esc(B)}</span>`;
   const sec = (wm: string, inner: string) => `<section class="sec"><div class="fr"></div>${mono}<span class="wm">${esc(wm)}</span><div class="rv">${inner}</div></section>`;
   const year = ev.fecha.slice(0, 4);
-  const other = lang === 'es' ? 'en' : 'es';
-  return `<audio id="bgm" src="${ev.musica}" loop preload="auto" playsinline></audio><button id="mute" aria-label="${t.musica}"><i></i><i></i><i></i></button><a id="lang" href="?lang=${other}" hreflang="${other}" aria-label="${other === 'en' ? 'English' : 'Español'}"><b${lang === 'es' ? ' class="on"' : ''}>ES</b><span>·</span><b${lang === 'en' ? ' class="on"' : ''}>EN</b></a><div id="load"></div>
+  return `<audio id="bgm" src="${ev.musica}" loop preload="auto" playsinline></audio><button id="mute" aria-label="${t.musica}"><i></i><i></i><i></i></button><div id="load"></div>
 <div id="hola"><i>${t.hola}</i><h1 id="nombre"></h1></div>
 <div class="ui" id="top"><b>${esc(ev.novia)} &amp; ${esc(ev.novio)}</b><i>${t.top}</i></div>
 <svg id="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="rgba(79,107,85,.18)" stroke-width="1.5"/><circle id="arc" cx="60" cy="60" r="56" fill="none" stroke="#4F6B55" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="352" stroke-dashoffset="352"/></svg>
