@@ -4,6 +4,10 @@ import { TIPO_INFO } from '@/lib/tipos';
 import { createClient } from '@/lib/supabase/server';
 import { salir } from './actions';
 
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const fecha = (iso: string) => { const [y, m, d] = String(iso).split('-').map(Number); return y ? `${d} ${MESES[m - 1]} ${y}` : String(iso); };
+const invitados = (n: number) => (n === 0 ? 'Sin invitados' : n === 1 ? '1 invitado' : `${n} invitados`);
+
 export default async function Eventos({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   const { e } = await searchParams;
   const sb = await createClient();
@@ -16,7 +20,7 @@ export default async function Eventos({ searchParams }: { searchParams: Promise<
         <>
           <div className="hrow">
             <h1>Tus eventos</h1>
-            <Link href="/panel/nuevo" className="btn">+ Nuevo evento</Link>
+            <Link href="/panel/nuevo" className="btn"><span className="solo-pc">+ Nuevo evento</span><span className="solo-movil">+ Nuevo</span></Link>
           </div>
           {e && <p className="aviso err">{e}</p>}
           <ul className="lista">
@@ -24,8 +28,8 @@ export default async function Eventos({ searchParams }: { searchParams: Promise<
               <li key={v.username}>
                 <Link href={`/panel/${v.username}`} className="ev">
                   <b>{v.anfitriones}</b>
-                  <small>{TIPO_INFO[v.tipo as keyof typeof TIPO_INFO]?.nombre} · {v.fecha} · {v.lugar}</small>
-                  <small>{v.guests?.length ?? 0} invitados</small>
+                  <small className="meta">{TIPO_INFO[v.tipo as keyof typeof TIPO_INFO]?.nombre} · {fecha(v.fecha)} · {v.lugar}</small>
+                  <small className="cuenta">{invitados(v.guests?.length ?? 0)}</small>
                   <span className="u">@{v.username}</span>
                 </Link>
               </li>
