@@ -38,7 +38,8 @@ export async function Pagina({ sp, slug }: { sp: SP; slug?: string }) {
   const n = formatNombre(slug);
   const cfg = {
     swipe: t.swipe, hold: t.hold, pull: t.pull, units: t.units,
-    pareja: `${evento.novia}  &  ${evento.novio}`, cardFecha: t.cardFecha, fecha: evento.fecha,
+    pareja: `${evento.novia} & ${evento.novio}`, cardFecha: t.cardFecha, fecha: evento.fecha,
+    std: t.std, nos: t.nos, cardLinea: t.cardLinea(evento.lugar),
   };
   return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(evento, t, lang, SITE_URL + '/')} cfg={cfg} />;
 }

@@ -37,6 +37,8 @@ export function textos(lang: Lang, fechaIso: string) {
       formal: 'Formal invitation to follow',
       cal: 'Add to calendar',
       cardFecha: `${MES.en[m - 1]} ${ord(d)}, ${y}`,
+      nos: 'We’re getting married',
+      cardLinea: (lugar: string) => `${p2(m)} · ${p2(d)} · ${y} — ${lugar}`,
       musica: 'Music',
       y: 'and',
       desc: (a: string, b: string, lugar: string, pais: string) =>
@@ -62,6 +64,8 @@ export function textos(lang: Lang, fechaIso: string) {
     formal: 'Invitación formal por llegar',
     cal: 'Agregar al calendario',
     cardFecha: `${d} de ${MES.es[m - 1]} de ${y}`,
+    nos: 'Nos casamos',
+    cardLinea: (lugar: string) => `${d} · ${p2(m)} · ${y} — ${lugar}`,
     musica: 'Música',
     y: 'y',
     desc: (a: string, b: string, lugar: string, pais: string) =>

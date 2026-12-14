@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 export type Cfg = {
   swipe: string; hold: string; pull: string; units: string[];
   pareja: string; cardFecha: string; fecha: string;
+  std: string; nos: string; cardLinea: string;
 };
 
 export default function Experience({ nombre, svg = '', html, cfg }: { nombre: string; svg?: string; html: string; cfg: Cfg }) {
