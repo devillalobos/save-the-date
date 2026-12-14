@@ -147,3 +147,12 @@
 .panel .sk-wc{display:inline-block;width:140px}
 .panel .sk-nb{display:inline-block;color:transparent}
 .panel .sk-in{height:43px}
+
+/* Estirar para recargar */
+.panel{overscroll-behavior-y:contain}
+.panel .pull-body{position:relative;transition:transform .28s cubic-bezier(.23,1,.32,1)}
+.panel .pull-ind{position:absolute;left:0;right:0;top:-52px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--olive);pointer-events:none}
+.panel .pull-ind svg{transition:none}
+@keyframes panel-gira{to{transform:rotate(360deg)}}
+.panel .pull-ind svg.gira{animation:panel-gira .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.panel .pull-ind svg.gira{animation:none}}
