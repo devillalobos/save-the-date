@@ -117,61 +117,59 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
             </div>
 
             {tab === 'escribir' ? (
-              <div className="dbody">
-                <label>Nombre del invitado
-                  <input ref={nombreRef} className="big" value={nombre} placeholder={ejNombre} autoComplete="off" autoCapitalize="words" enterKeyHint="next"
-                    onChange={(e) => setNombre(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
-                </label>
-                {verTel ? (
-                  <label>Teléfono (opcional)
-                    <input type="tel" inputMode="tel" value={telefono} placeholder="+506 8888 8888" autoComplete="off" onChange={(e) => setTelefono(e.target.value)}
+              <div className="dbody pin">
+                <div className="dform">
+                  <label>Nombre del invitado
+                    <input ref={nombreRef} className="big" value={nombre} placeholder={ejNombre} autoComplete="off" autoCapitalize="words" enterKeyHint="done"
+                      onChange={(e) => setNombre(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
                   </label>
-                ) : <button type="button" className="lk" onClick={() => setVerTel(true)}>+ Teléfono</button>}
+                  {verTel ? (
+                    <label>Teléfono (opcional)
+                      <input type="tel" inputMode="tel" value={telefono} placeholder="+506 8888 8888" autoComplete="off" onChange={(e) => setTelefono(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
+                    </label>
+                  ) : <button type="button" className="lk" onClick={() => setVerTel(true)}>+ Teléfono</button>}
 
-                <button type="button" className="adv" aria-expanded={verAv} onClick={() => setVerAv(!verAv)}>Opciones avanzadas {verAv ? '▴' : '▾'}</button>
-                {verAv && (
-                  <div className="advbox">
-                    <span className="lab">Idioma de la invitación</span>
-                    <div className="seg" role="radiogroup">
-                      <button type="button" role="radio" aria-checked={idioma === 'es'} className={idioma === 'es' ? 'on' : ''} onClick={() => setIdioma('es')}>Español</button>
-                      <button type="button" role="radio" aria-checked={idioma === 'en'} className={idioma === 'en' ? 'on' : ''} onClick={() => setIdioma('en')}>English</button>
+                  <button type="button" className="adv" aria-expanded={verAv} onClick={() => setVerAv(!verAv)}>Opciones avanzadas {verAv ? '▴' : '▾'}</button>
+                  {verAv && (
+                    <div className="advbox">
+                      <span className="lab">Idioma de la invitación</span>
+                      <div className="seg" role="radiogroup">
+                        <button type="button" role="radio" aria-checked={idioma === 'es'} className={idioma === 'es' ? 'on' : ''} onClick={() => setIdioma('es')}>Español</button>
+                        <button type="button" role="radio" aria-checked={idioma === 'en'} className={idioma === 'en' ? 'on' : ''} onClick={() => setIdioma('en')}>English</button>
+                      </div>
+                      <p className="hint">Por defecto es español. Cámbialo solo si este invitado debe verla en inglés.</p>
                     </div>
-                    <p className="hint">Por defecto es español. Cámbialo solo si este invitado debe verla en inglés.</p>
-                  </div>
-                )}
+                  )}
 
-                <button type="button" className="addb" disabled={!nombre.trim()} onClick={agregarALista}>Agregar a la lista</button>
+                  {/* onPointerDown: el botón no le quita el foco al campo, así el teclado no se cierra y se abre en cada invitado */}
+                  <button type="button" className="addb" disabled={!nombre.trim()} onPointerDown={(e) => e.preventDefault()} onClick={agregarALista}>Agregar a la lista</button>
 
-                {lista.length > 0 && (
-                  <>
-                    <p className="lab">En la lista · {lista.length}</p>
-                    <ul className="enlista">
-                      {lista.map((f, i) => (
-                        <li key={i}><span>{f.nombre}</span><button type="button" aria-label={`Quitar a ${f.nombre}`} onClick={() => setLista(lista.filter((_, j) => j !== i))}>×</button></li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-
-                <div className="pegar">
                   {verPegar ? (
-                    <>
+                    <div className="pegar">
                       <label>Un invitado por línea
-                        <textarea rows={5} value={pegado} placeholder={ejPegar} onChange={(e) => setPegado(e.target.value)} />
+                        <textarea rows={4} value={pegado} placeholder={ejPegar} onChange={(e) => setPegado(e.target.value)} />
                       </label>
                       <p className="hint">Solo el nombre es obligatorio. Opcional: idioma (es o en) y teléfono, separados por coma.</p>
                       <button type="button" className="lk" disabled={!pegado.trim()} onClick={agregarPegado}>Agregar estos a la lista</button>
-                    </>
+                    </div>
                   ) : (
-                    <>
-                      <p className="lab">¿Tienes la lista en otro lado?</p>
-                      <p className="hint">Pega varios nombres de una vez, uno por línea, y se agregan todos.</p>
-                      <button type="button" className="lk" onClick={() => setVerPegar(true)}>Pegar lista</button>
-                    </>
+                    <button type="button" className="lk" onClick={() => setVerPegar(true)}>Pegar una lista</button>
                   )}
                 </div>
+
+                {/* La lista tiene su propio espacio y su propio scroll: el formulario de arriba nunca se mueve. El último agregado va primero. */}
+                {lista.length > 0 && (
+                  <div className="dlist">
+                    <p className="lab">En la lista · {lista.length}</p>
+                    <ul className="enlista">
+                      {lista.map((f, i) => ({ f, i })).reverse().map(({ f, i }) => (
+                        <li key={i}><span>{f.nombre}</span><button type="button" aria-label={`Quitar a ${f.nombre}`} onClick={() => setLista(lista.filter((_, j) => j !== i))}>×</button></li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="dbody">
