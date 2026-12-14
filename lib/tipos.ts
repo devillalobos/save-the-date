@@ -5,14 +5,14 @@ export const esTipo = (s: unknown): s is Tipo => (TIPOS as readonly string[]).in
 
 // Cómo se llama en el panel cada tipo y qué se le pide como "quién invita".
 export const TIPO_INFO: Record<Tipo, { nombre: string; anfitriones: string; ejemplo: string; titulo: string }> = {
-  boda:        { nombre: 'Boda',            anfitriones: 'Los novios',         ejemplo: 'Andrea & Steven', titulo: 'Frase de la tarjeta (opcional)' },
-  cumpleanos:  { nombre: 'Cumpleaños',      anfitriones: 'Festejado/a',        ejemplo: 'Sofía',           titulo: 'Frase de la tarjeta (opcional)' },
-  quince:      { nombre: 'Quinceaños',      anfitriones: 'Quinceañera',        ejemplo: 'Sofía',           titulo: 'Frase de la tarjeta (opcional)' },
-  bautizo:     { nombre: 'Bautizo',         anfitriones: 'Bautizado/a o familia', ejemplo: 'Mateo',        titulo: 'Frase de la tarjeta (opcional)' },
-  baby_shower: { nombre: 'Baby shower',     anfitriones: 'Los papás',          ejemplo: 'Laura & Diego',   titulo: 'Frase de la tarjeta (opcional)' },
-  graduacion:  { nombre: 'Graduación',      anfitriones: 'Graduado/a',         ejemplo: 'Daniela',         titulo: 'Frase de la tarjeta (opcional)' },
-  corporativo: { nombre: 'Evento corporativo', anfitriones: 'Empresa u organizador', ejemplo: 'Acme',     titulo: 'Título del evento (opcional)' },
-  otro:        { nombre: 'Otro',            anfitriones: 'Quién invita',       ejemplo: 'Familia Rojas',   titulo: 'Frase de la tarjeta (opcional)' },
+  boda:        { nombre: 'Boda',            anfitriones: 'Los novios',         ejemplo: 'John & Jane Doe', titulo: 'Frase de la tarjeta (opcional)' },
+  cumpleanos:  { nombre: 'Cumpleaños',      anfitriones: 'Festejado/a',        ejemplo: 'Jane Doe',        titulo: 'Frase de la tarjeta (opcional)' },
+  quince:      { nombre: 'Quinceaños',      anfitriones: 'Quinceañera',        ejemplo: 'Jane Doe',           titulo: 'Frase de la tarjeta (opcional)' },
+  bautizo:     { nombre: 'Bautizo',         anfitriones: 'Bautizado/a o familia', ejemplo: 'Baby Doe',        titulo: 'Frase de la tarjeta (opcional)' },
+  baby_shower: { nombre: 'Baby shower',     anfitriones: 'Los papás',          ejemplo: 'John & Jane Doe',   titulo: 'Frase de la tarjeta (opcional)' },
+  graduacion:  { nombre: 'Graduación',      anfitriones: 'Graduado/a',         ejemplo: 'Jane Doe',         titulo: 'Frase de la tarjeta (opcional)' },
+  corporativo: { nombre: 'Evento corporativo', anfitriones: 'Empresa u organizador', ejemplo: 'Acme Inc.',     titulo: 'Título del evento (opcional)' },
+  otro:        { nombre: 'Otro',            anfitriones: 'Quién invita',       ejemplo: 'The Doe Family',   titulo: 'Frase de la tarjeta (opcional)' },
 };
 
 // Si quien invita es más de una persona (cambia "tienen" / "tiene", "te esperamos" / "te espero").

@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { esHex } from '@/lib/colores';
 import { esTipo } from '@/lib/tipos';
+import { esFutura } from '@/lib/fechas';
 import { createClient } from '@/lib/supabase/server';
 
 const txt = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -36,13 +37,16 @@ export async function crearEvento(f: FormData) {
   const sb = await createClient();
   const { data: u } = await sb.auth.getUser();
   if (!u.user) redirect('/panel/login');
+  const volver = txt(f, 'volver') === '/panel/nuevo' ? '/panel/nuevo' : '/panel';
   const username = txt(f, 'username').toLowerCase().replace(/^@/, '');
-  if (!/^[a-z0-9_]{3,30}$/.test(username)) err('/panel', 'El usuario va en minúsculas, sin espacios: 3 a 30 letras, números o _');
+  if (!/^[a-z0-9_]{3,30}$/.test(username)) err(volver, 'El usuario va en minúsculas, sin espacios: 3 a 30 letras, números o _');
+  if (['nuevo', 'login', 'auth'].includes(username)) err(volver, 'Ese usuario está reservado, prueba con otro');
+  if (!esFutura(txt(f, 'fecha'))) err(volver, 'La fecha del evento debe ser desde mañana en adelante');
   const { error } = await sb.from('events').insert({
     owner_id: u.user!.id, username, tipo: esTipo(txt(f, 'tipo')) ? txt(f, 'tipo') : 'otro', anfitriones: txt(f, 'anfitriones'),
     fecha: txt(f, 'fecha'), lugar: txt(f, 'lugar'),
   });
-  if (error) err('/panel', error.code === '23505' ? 'Ese usuario ya existe, prueba con otro' : 'No se pudo crear el evento');
+  if (error) err(volver, error.code === '23505' ? 'Ese usuario ya existe, prueba con otro' : 'No se pudo crear el evento');
   redirect(`/panel/${username}`);
 }
 
