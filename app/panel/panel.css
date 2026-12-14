@@ -326,3 +326,9 @@
 @media (max-width:820px){
   .panel .evtabs form.stack{margin-top:0}
 }
+
+/* Datos en modo lectura: se ven como texto hasta tocar Editar */
+.panel fieldset.datosfs{border:0;margin:0;padding:0;min-width:0}
+.panel fieldset.datosfs:disabled input,.panel fieldset.datosfs:disabled select{color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1;border-bottom-color:var(--rule);-webkit-appearance:none;appearance:none;background:transparent}
+.panel fieldset.datosfs:disabled .hint{display:none}
+.panel fieldset.datosfs + .btn{margin-top:24px}

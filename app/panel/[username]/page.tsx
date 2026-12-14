@@ -7,6 +7,7 @@ import EliminarEvento from '@/components/panel/EliminarEvento';
 import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import EventoShell, { type Tab } from '@/components/panel/EventoShell';
 import EventoSk from '@/components/panel/EventoSk';
+import DatosEditable from '@/components/panel/DatosEditable';
 import IrATab from '@/components/panel/IrATab';
 import { TIPO_INFO, type Tipo } from '@/lib/tipos';
 import { fechaCorta, mananaCR } from '@/lib/fechas';
@@ -52,17 +53,17 @@ async function EventoVista({ username, e, g, t }: { username: string; e?: string
 
       <form action={guardarEvento} className="stack" data-pn="dat sob">
         <input type="hidden" name="username" value={ev.username} />
-        <div className="evtop" data-pn="dat"><h2 className="evtit">Datos</h2></div>
         <div className="evtop" data-pn="sob"><h2 className="evtit">Personalización</h2></div>
-        <div className="grid2" data-pn="dat">
+        <DatosEditable>
+        <div className="grid2">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
           <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} min={ev.fecha >= mananaCR() ? mananaCR() : undefined} required />{ev.fecha >= mananaCR() && <span className="hint">Solo desde mañana en adelante</span>}</label>
           <label>Idioma por defecto<select name="idioma" defaultValue={ev.idioma}><option value="es">Español</option><option value="en">English</option></select></label>
           <label>Lugar<input name="lugar" defaultValue={ev.lugar} required /></label>
           <label>País<input name="pais" defaultValue={ev.pais} required /></label>
         </div>
+        </DatosEditable>
         <div data-pn="sob"><ColoresEvento sobre={ev.color_sobre} sello={ev.color_sello} /></div>
-        <div data-pn="dat"><button className="btn" name="t" value="dat">Guardar cambios</button></div>
         <div data-pn="sob"><button className="btn" name="t" value="sob">Guardar cambios</button></div>
       </form>
       <section data-pn="dat"><EliminarEvento username={ev.username} invitados={guests.length} /></section>
