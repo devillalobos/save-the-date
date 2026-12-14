@@ -20,6 +20,7 @@ type Props = { username: string; anfitriones: string; sub: string; cifras: { inv
 export default function EventoShell({ username, anfitriones, sub, cifras, inicial, children }: Props) {
   const [t, setT] = useState<Tab>(inicial);
   const [sc, setSc] = useState(false);
+  const [re, setRe] = useState(false); // ya estuvo compacto: solo entonces el título anima al volver a grande
   const h1 = useRef<HTMLHeadingElement>(null);
   const raiz = useRef<HTMLDivElement>(null);
 
@@ -42,6 +43,8 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
     return () => cont.removeEventListener('scroll', f);
   }, []);
 
+  useEffect(() => { if (sc) setRe(true); }, [sc]);
+
   const ir = (k: Tab) => {
     setT(k);
     (raiz.current?.closest('.panel') as HTMLElement | null)?.scrollTo({ top: 0 });
@@ -54,7 +57,7 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
 
   return (
     <div ref={raiz}>
-      <header className={`evhd${sc ? ' sc' : ''}`}>
+      <header className={`evhd${sc ? ' sc' : ''}${re ? ' re' : ''}`}>
         <Link href="/panel" className="evback lnk">← Eventos</Link>
         <h1 className="evnm" ref={h1}>{anfitriones}</h1>
         <p className="evsub s1">{sub} · @{username}</p>
