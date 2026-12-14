@@ -6,6 +6,7 @@ import TipoCampos from '@/components/panel/TipoCampos';
 import AgregarInvitados from '@/components/panel/AgregarInvitados';
 import { esPlural, TIPO_INFO, type Tipo } from '@/lib/tipos';
 import { textos } from '@/lib/i18n';
+import { mananaCR } from '@/lib/fechas';
 import { createClient } from '@/lib/supabase/server';
 import { guardarEvento } from '../actions';
 
@@ -46,16 +47,12 @@ export default async function Evento({ params, searchParams }: { params: Promise
         <div><b>{cal}</b><span>agregaron al calendario</span></div>
       </section>
 
-      <div className="hrow h2row"><h2>Invitados</h2><AgregarInvitados usuario={ev.username} /></div>
-      <GuestList usuario={ev.username} tops={tops} anfitriones={ev.anfitriones} guests={guests} />
-
-
       <h2>Datos del evento</h2>
       <form action={guardarEvento} className="stack">
         <input type="hidden" name="username" value={ev.username} />
         <div className="grid2">
           <TipoCampos tipo={ev.tipo} anfitriones={ev.anfitriones} titulo={ev.titulo} conTitulo />
-          <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} required /></label>
+          <label>Fecha<input name="fecha" type="date" defaultValue={ev.fecha} min={ev.fecha >= mananaCR() ? mananaCR() : undefined} required />{ev.fecha >= mananaCR() && <span className="hint">Solo desde mañana en adelante</span>}</label>
           <label>Idioma por defecto<select name="idioma" defaultValue={ev.idioma}><option value="es">Español</option><option value="en">English</option></select></label>
           <label>Lugar<input name="lugar" defaultValue={ev.lugar} required /></label>
           <label>País<input name="pais" defaultValue={ev.pais} required /></label>
@@ -63,6 +60,9 @@ export default async function Evento({ params, searchParams }: { params: Promise
         <ColoresEvento sobre={ev.color_sobre} sello={ev.color_sello} />
         <button className="btn">Guardar cambios</button>
       </form>
+
+      <div className="hrow h2row"><h2>Invitados</h2><AgregarInvitados usuario={ev.username} /></div>
+      <GuestList usuario={ev.username} tops={tops} anfitriones={ev.anfitriones} guests={guests} />
     </main>
   );
 }

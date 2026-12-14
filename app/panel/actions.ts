@@ -54,6 +54,9 @@ export async function guardarEvento(f: FormData) {
   const username = txt(f, 'username');
   const sb = await createClient();
   const color = (k: string) => (esHex(txt(f, k)) ? txt(f, k) : null);
+  // La fecha solo puede cambiarse a una futura; si no la tocas, se conserva aunque el evento ya haya pasado.
+  const { data: actual } = await sb.from('events').select('fecha').eq('username', username).maybeSingle();
+  if (txt(f, 'fecha') !== actual?.fecha && !esFutura(txt(f, 'fecha'))) err(`/panel/${username}`, 'La fecha del evento debe ser desde mañana en adelante');
   const { error } = await sb.from('events').update({
     tipo: esTipo(txt(f, 'tipo')) ? txt(f, 'tipo') : 'otro', anfitriones: txt(f, 'anfitriones'), titulo: txt(f, 'titulo') || null, fecha: txt(f, 'fecha'), lugar: txt(f, 'lugar'), pais: txt(f, 'pais'),
     idioma: txt(f, 'idioma') === 'en' ? 'en' : 'es', color_sobre: color('color_sobre'), color_sello: color('color_sello'),
