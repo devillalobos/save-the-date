@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { aterrizar, hayVuelo, terminar } from '@/lib/vuelo';
 
 export type Tab = 'res' | 'inv' | 'dat' | 'sob';
+export type Filtro = 'todos' | 'abiertos' | 'cal';
 export const TABS: { k: Tab; n: string; i: React.ReactNode }[] = [
   { k: 'res', n: 'Resumen', i: <><rect x="4" y="4" width="7" height="7" rx="1" /><rect x="13" y="4" width="7" height="4" rx="1" /><rect x="13" y="11" width="7" height="9" rx="1" /><rect x="4" y="14" width="7" height="6" rx="1" /></> },
   { k: 'inv', n: 'Invitados', i: <><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" /><circle cx="17" cy="9" r="2.4" /><path d="M16.5 14.2c2.6 0 4.5 1.7 4.5 4.3" /></> },
@@ -20,6 +21,8 @@ type Props = { username: string; anfitriones: string; sub: string; cifras: { inv
 export default function EventoShell({ username, anfitriones, sub, cifras, inicial, children }: Props) {
   const [t, setT] = useState<Tab>(inicial);
   const [sc, setSc] = useState(false);
+  const [filtro, setFiltro] = useState<Filtro>('todos');
+  const filtroRef = useRef<Filtro>('todos');
   const [re, setRe] = useState(false); // ya estuvo compacto: solo entonces el título anima al volver a grande
   const h1 = useRef<HTMLHeadingElement>(null);
   const raiz = useRef<HTMLDivElement>(null);
@@ -45,6 +48,21 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
 
   useEffect(() => { if (sc) setRe(true); }, [sc]);
 
+  // Tocar un número filtra la lista de invitados (tocarlo otra vez quita el filtro) y lleva a esa pestaña.
+  const pedir = (x: Filtro) => {
+    const sig: Filtro = x === 'todos' || filtroRef.current === x ? 'todos' : x;
+    filtroRef.current = sig; setFiltro(sig);
+    dispatchEvent(new CustomEvent('evfiltro', { detail: sig }));
+    ir('inv');
+  };
+  const agregar = () => { ir('inv'); dispatchEvent(new CustomEvent('agregar')); };
+  useEffect(() => {
+    const h = (e: Event) => pedir((e as CustomEvent<Filtro>).detail);
+    const q = () => { filtroRef.current = 'todos'; setFiltro('todos'); };
+    addEventListener('evpedir', h); addEventListener('evquitar', q);
+    return () => { removeEventListener('evpedir', h); removeEventListener('evquitar', q); };
+  }, []);
+
   const ir = (k: Tab) => {
     setT(k);
     (raiz.current?.closest('.panel') as HTMLElement | null)?.scrollTo({ top: 0 });
@@ -62,7 +80,12 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
         <h1 className="evnm" ref={h1}>{anfitriones}</h1>
         <p className="evsub s1">{sub} · @{username}</p>
         <div className="evsub s2" aria-hidden={!sc}>
-          <div><b>{cifras.inv}</b>invitados</div><div><b>{cifras.abiertos}</b>abiertos</div><div><b>{cifras.cal}</b>calendario</div>
+          <button type="button" tabIndex={sc ? 0 : -1} className={filtro === 'todos' ? 'on' : ''} onClick={() => pedir('todos')}><b>{cifras.inv}</b>invitados</button>
+          <button type="button" tabIndex={sc ? 0 : -1} className={filtro === 'abiertos' ? 'on' : ''} onClick={() => pedir('abiertos')}><b>{cifras.abiertos}</b>abiertos</button>
+          <button type="button" tabIndex={sc ? 0 : -1} className={filtro === 'cal' ? 'on' : ''} onClick={() => pedir('cal')}><b>{cifras.cal}</b>calendario</button>
+          <button type="button" tabIndex={sc ? 0 : -1} className="mas" aria-label="Agregar invitados" onClick={agregar}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
         </div>
       </header>
       <nav className="evbar" role="tablist" aria-label="Secciones del evento">

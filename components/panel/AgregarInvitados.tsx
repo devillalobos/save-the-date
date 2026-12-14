@@ -39,6 +39,12 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
   const ejNombre = useRotar(NOMBRES, 3200, abierto && tab === 'escribir' && !nombre);
 
   useEffect(() => {
+    const h = () => { setTab('escribir'); setPaso('escribir'); setAbierto(true); };
+    addEventListener('agregar', h);
+    return () => removeEventListener('agregar', h);
+  }, []);
+
+  useEffect(() => {
     if (!abierto) return;
     const k = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false);
     addEventListener('keydown', k);
@@ -153,7 +159,7 @@ export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: 
                     <input ref={nombreRef} className="big" name="x-invitado" value={nombre} placeholder={ejNombre} autoComplete="off" autoCorrect="off" spellCheck={false} data-form-type="other" data-lpignore="true" autoCapitalize="words" enterKeyHint="done"
                       onChange={(e) => setNombre(e.target.value)}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); agregarALista(); } }} />
-                    <button type="button" className="plus" aria-label="Agregar a la lista" onPointerDown={(e) => e.preventDefault()} onClick={agregarALista}>+</button>
+                    <button type="button" className="plus" aria-label="Agregar a la lista" onPointerDown={(e) => e.preventDefault()} onClick={agregarALista}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
                   </span>
                 </label>
                 <p className="hint tip">Toca Listo en el teclado para agregar.</p>

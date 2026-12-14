@@ -7,6 +7,12 @@ type G = { id: string; code: string; nombre: string; idioma: string; telefono: s
 export default function GuestList({ usuario, anfitriones, tops, guests }: { usuario: string; anfitriones: string; tops: { es: string; en: string }; guests: G[] }) {
   const [origin, setOrigin] = useState('');
   const [copiado, setCopiado] = useState('');
+  const [filtro, setFiltro] = useState<'todos' | 'abiertos' | 'cal'>('todos');
+  useEffect(() => {
+    const h = (e: Event) => setFiltro((e as CustomEvent).detail);
+    addEventListener('evfiltro', h);
+    return () => removeEventListener('evfiltro', h);
+  }, []);
   useEffect(() => setOrigin(location.origin), []);
   const link = (g: G) => `${origin}/@${usuario}/${g.code}`;
 
@@ -24,9 +30,16 @@ export default function GuestList({ usuario, anfitriones, tops, guests }: { usua
   };
 
   if (!guests.length) return <p className="mut">Aún no hay invitados. Agrega uno o importa tu lista.</p>;
+  const vista = filtro === 'abiertos' ? guests.filter((g) => g.visitas > 0) : filtro === 'cal' ? guests.filter((g) => g.cal > 0) : guests;
+  const nombreFiltro = filtro === 'abiertos' ? 'Abrieron su sobre' : 'Agregaron al calendario';
   return (
+    <>
+    {filtro !== 'todos' && (
+      <p className="filtro">{nombreFiltro} · {vista.length}<button type="button" className="lk" onClick={() => { setFiltro('todos'); dispatchEvent(new CustomEvent('evquitar')); }}>Ver todos</button></p>
+    )}
+    {!vista.length && <p className="mut">{filtro === 'abiertos' ? 'Nadie ha abierto su sobre todavía.' : 'Nadie ha agregado el evento a su calendario todavía.'}</p>}
     <ul className="gl">
-      {guests.map((g) => (
+      {vista.map((g) => (
         <li key={g.id}>
           <span className="n">{g.nombre}</span>
           <small className="id">{g.idioma.toUpperCase()}</small>
@@ -41,5 +54,6 @@ export default function GuestList({ usuario, anfitriones, tops, guests }: { usua
         </li>
       ))}
     </ul>
+    </>
   );
 }
