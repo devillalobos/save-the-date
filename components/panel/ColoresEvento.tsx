@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { SELLOS, SOBRES } from '@/lib/colores';
 import { recolorCanvas } from '@/lib/recolor';
 
@@ -8,27 +8,28 @@ type Op = { n: string; hex: string | null };
 const BASE: Record<string, string> = { Olivo: '#566236', Dorado: '#c9a24d' };
 const muestra = (o: Op) => o.hex ?? BASE[o.n] ?? '#999';
 
-function Campo({ nombre, titulo, opciones, valor, set, editando }: { nombre: string; titulo: string; opciones: Op[]; valor: string | null; set: (v: string | null) => void; editando: boolean }) {
+function Campo({ nombre, titulo, opciones, valor, set, editando, caja }: { nombre: string; titulo: string; opciones: Op[]; valor: string | null; set: (v: string | null) => void; editando: boolean; caja: (el: HTMLDivElement | null) => void }) {
   const preset = opciones.find((o) => o.hex === valor);
   const personalizado = valor !== null && !preset;
   const actual = preset ?? (personalizado ? { n: 'Personalizado', hex: valor } : opciones[0]);
+  const hex = personalizado ? valor! : muestra(actual);
   return (
-    <div className="pcampo">
+    <div className="pitem" ref={caja}>
       <input type="hidden" name={nombre} value={valor ?? ''} />
-      <div className="plab"><span>{titulo}</span><em>{actual.n}</em></div>
-      <div className="psw">
-        {editando ? (
-          <>
-            {opciones.map((o) => (
-              <button type="button" key={o.n} className={'pd' + (valor === o.hex ? ' on' : '')} style={{ background: muestra(o) }} aria-label={o.n} aria-pressed={valor === o.hex} onClick={() => set(o.hex)} />
-            ))}
-            <label className={'pd otro' + (personalizado ? ' on' : '')} style={personalizado ? { background: valor! } : undefined} aria-label="Otro color">
-              <input type="color" value={valor ?? '#4f5a30'} onChange={(e) => set(e.target.value)} />
-            </label>
-          </>
-        ) : (
-          <span className="pd on fija" style={{ background: personalizado ? valor! : muestra(actual) }} />
-        )}
+      {/* Lectura: píldora con el color elegido */}
+      <div className="phead" aria-hidden={editando}>
+        <span className="pdot" style={{ background: hex }} />
+        <div><span className="ps">{titulo}</span><b>{actual.n}</b></div>
+      </div>
+      {/* Edición: título y nombre, y los círculos que salen desde el elegido */}
+      <div className="plab"><span className="ps">{titulo}</span><b>{actual.n}</b></div>
+      <div className="pmore" aria-hidden={!editando}>
+        {opciones.map((o, i) => (
+          <button type="button" key={o.n} tabIndex={editando ? 0 : -1} className={'pd' + (valor === o.hex ? ' on' : '')} style={{ background: muestra(o), transitionDelay: editando ? `${i * 40}ms` : '0ms' }} aria-label={o.n} aria-pressed={valor === o.hex} onClick={() => set(o.hex)} />
+        ))}
+        <label className={'pd otro' + (personalizado ? ' on' : '')} style={{ ...(personalizado ? { background: valor! } : {}), transitionDelay: editando ? `${opciones.length * 40}ms` : '0ms' }} aria-label="Otro color">
+          <input type="color" tabIndex={editando ? 0 : -1} value={valor ?? '#4f5a30'} onChange={(e) => set(e.target.value)} />
+        </label>
       </div>
     </div>
   );
@@ -57,11 +58,34 @@ export default function ColoresEvento({ sobre, sello, editando }: { sobre: strin
     g.drawImage(se ? recolorCanvas(s, se) : s, (e.width - w) / 2, e.height * 0.5 - h / 2 + e.height * 0.12, w, h);
   }, [so, se, listo]);
 
+  // Al pasar de lectura a edición (y al revés) las cajas se abren y se cierran en vez de saltar: se mide dónde estaban y se anima hasta donde quedan.
+  const cajas = useRef<(HTMLDivElement | null)[]>([]);
+  const medidas = useRef<{ x: number; y: number; w: number; h: number }[]>([]);
+  const medir = () => {
+    const base = cajas.current[0]?.parentElement?.getBoundingClientRect();
+    if (!base) return [];
+    return cajas.current.map((c) => { const r = c!.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; });
+  };
+  useLayoutEffect(() => {
+    const antes = medidas.current, ahora = medir();
+    if (antes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cajas.current.forEach((c, i) => {
+        const f = antes[i], l = ahora[i];
+        if (!c || !f || !l) return;
+        c.animate([{ transform: `translate(${f.x - l.x}px, ${f.y - l.y}px)`, width: `${f.w}px`, height: `${f.h}px` }, { transform: 'none', width: `${l.w}px`, height: `${l.h}px` }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
+      });
+    }
+    medidas.current = ahora;
+  }, [editando]);
+  useEffect(() => { if (!medidas.current.length) medidas.current = medir(); }, [listo]);
+
   return (
     <div className="pers">
       <canvas ref={cv} className="prev" aria-label="Vista previa del sobre" />
-      <Campo nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} editando={editando} />
-      <Campo nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} editando={editando} />
+      <div className={'pitems' + (editando ? ' ed' : '')}>
+        <Campo caja={(el) => { cajas.current[0] = el; }} nombre="color_sobre" titulo="Sobre" opciones={SOBRES} valor={so} set={setSo} editando={editando} />
+        <Campo caja={(el) => { cajas.current[1] = el; }} nombre="color_sello" titulo="Sello" opciones={SELLOS} valor={se} set={setSe} editando={editando} />
+      </div>
     </div>
   );
 }
