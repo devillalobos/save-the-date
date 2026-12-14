@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useRotar } from '@/lib/useRotar';
 import { importarInvitados } from '@/app/panel/actions';
+import Guardando, { type EstadoGuardado } from './Guardando';
 
 type Fila = { nombre: string; idioma: string; telefono: string };
 type Tab = 'escribir' | 'importar';
@@ -29,7 +30,9 @@ function lineas(texto: string): Fila[] {
   }).filter((f) => f.nombre);
 }
 
-export default function AgregarInvitados({ usuario }: { usuario: string }) {
+const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+export default function AgregarInvitados({ usuario, tipo = 'otro' }: { usuario: string; tipo?: string }) {
   const router = useRouter();
   const [abierto, setAbierto] = useState(false);
   const [tab, setTab] = useState<Tab>('escribir');
@@ -44,6 +47,7 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
   const [archivo, setArchivo] = useState<Fila[]>([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [guardado, setGuardado] = useState<{ estado: EstadoGuardado; n: number } | null>(null);
   const [arrastrando, setArrastrando] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const nombreRef = useRef<HTMLInputElement>(null);
@@ -94,12 +98,19 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
       : archivo;
     if (!envio.length) return;
     setBusy(true); setMsg('');
+    setGuardado({ estado: 'guardando', n: envio.length }); // pantalla completa: bloquea todo mientras se guarda
+    const t0 = Date.now();
     const r = await importarInvitados(usuario, envio);
-    setBusy(false);
-    if (!r.ok) return setMsg('No se pudo guardar. Revisa los datos e inténtalo de nuevo.');
+    if (!r.ok) {
+      setGuardado(null); setBusy(false);
+      return setMsg('No se pudo guardar. Revisa los datos e inténtalo de nuevo.');
+    }
+    await espera(Math.max(0, 2400 - (Date.now() - t0))); // que se vea al menos un brindis completo
+    setGuardado({ estado: 'listo', n: r.n });
+    await espera(1700);
     setLista([]); setNombre(''); setTelefono(''); setIdioma('es'); setArchivo([]); setVerTel(false); setVerAv(false);
     if (fileRef.current) fileRef.current.value = '';
-    setAbierto(false);
+    setGuardado(null); setBusy(false); setAbierto(false);
     router.refresh();
   }
 
@@ -201,6 +212,7 @@ export default function AgregarInvitados({ usuario }: { usuario: string }) {
               </button>
             </div>
           </aside>
+          {guardado && <Guardando estado={guardado.estado} tipo={tipo} n={guardado.n} />}
         </div>
       )}
     </>
