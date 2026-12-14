@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import NuevoEvento from '@/components/panel/NuevoEvento';
+import EventoLink from '@/components/panel/EventoLink';
 import { TIPO_INFO } from '@/lib/tipos';
 import { createClient } from '@/lib/supabase/server';
 import { esperarMinimo } from '@/lib/panelEvento';
@@ -29,12 +30,12 @@ export default async function Eventos({ searchParams }: { searchParams: Promise<
           <ul className="lista">
             {eventos!.map((v: any) => (
               <li key={v.username}>
-                <Link href={`/panel/${v.username}`} className="ev">
+                <EventoLink href={`/panel/${v.username}`} className="ev">
                   <b>{v.anfitriones}</b>
                   <small className="meta">{TIPO_INFO[v.tipo as keyof typeof TIPO_INFO]?.nombre} · {fecha(v.fecha)} · {v.lugar}</small>
                   <small className="cuenta">{invitados(v.guests?.length ?? 0)}</small>
                   <span className="u">@{v.username}</span>
-                </Link>
+                </EventoLink>
               </li>
             ))}
           </ul>

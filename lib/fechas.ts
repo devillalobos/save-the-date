@@ -10,3 +10,7 @@ export const mananaCR = (): string => fmt.format(new Date(Date.now() + 24 * 60 *
 
 /** true si la fecha (YYYY-MM-DD) es posterior a hoy. */
 export const esFutura = (fecha: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha > hoyCR();
+
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+/** "2027-05-01" → "1 may 2027". */
+export const fechaCorta = (iso: string): string => { const [y, m, d] = String(iso).split('-').map(Number); return y ? `${d} ${MESES[m - 1]} ${y}` : String(iso); };

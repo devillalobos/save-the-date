@@ -52,17 +52,18 @@ export async function crearEvento(f: FormData) {
 
 export async function guardarEvento(f: FormData) {
   const username = txt(f, 'username');
+  const t = txt(f, 't') === 'sob' ? 'sob' : 'dat'; // pestaña a la que se vuelve
   const sb = await createClient();
   const color = (k: string) => (esHex(txt(f, k)) ? txt(f, k) : null);
   // La fecha solo puede cambiarse a una futura; si no la tocas, se conserva aunque el evento ya haya pasado.
   const { data: actual } = await sb.from('events').select('fecha').eq('username', username).maybeSingle();
-  if (txt(f, 'fecha') !== actual?.fecha && !esFutura(txt(f, 'fecha'))) err(`/panel/${username}`, 'La fecha del evento debe ser desde mañana en adelante');
+  if (txt(f, 'fecha') !== actual?.fecha && !esFutura(txt(f, 'fecha'))) err(`/panel/${username}?t=${t}`, 'La fecha del evento debe ser desde mañana en adelante');
   const { error } = await sb.from('events').update({
     tipo: esTipo(txt(f, 'tipo')) ? txt(f, 'tipo') : 'otro', anfitriones: txt(f, 'anfitriones'), titulo: txt(f, 'titulo') || null, fecha: txt(f, 'fecha'), lugar: txt(f, 'lugar'), pais: txt(f, 'pais'),
     idioma: txt(f, 'idioma') === 'en' ? 'en' : 'es', color_sobre: color('color_sobre'), color_sello: color('color_sello'),
   }).eq('username', username);
-  if (error) err(`/panel/${username}`, 'No se pudo guardar');
-  redirect(`/panel/${username}?g=1`);
+  if (error) err(`/panel/${username}?t=${t}`, 'No se pudo guardar');
+  redirect(`/panel/${username}?g=1&t=${t}`);
 }
 
 type Fila = { nombre: string; idioma?: string; telefono?: string };
@@ -105,9 +106,9 @@ export async function borrarInvitado(username: string, guestId: string) {
 
 export async function borrarEvento(f: FormData) {
   const username = txt(f, 'username');
-  if (txt(f, 'confirmar') !== username) err(`/panel/${username}`, 'Escribe el usuario del evento para confirmar');
+  if (txt(f, 'confirmar') !== username) err(`/panel/${username}?t=dat`, 'Escribe el usuario del evento para confirmar');
   const sb = await createClient();
   const { data, error } = await sb.from('events').delete().eq('username', username).select('id'); // RLS: solo eventos tuyos; borra invitados, visitas y calendario en cascada
-  if (error || !data?.length) err(`/panel/${username}`, 'No se pudo eliminar el evento');
+  if (error || !data?.length) err(`/panel/${username}?t=dat`, 'No se pudo eliminar el evento');
   redirect('/panel');
 }
