@@ -128,9 +128,7 @@
 .panel .btn.rojo:disabled{opacity:.35;cursor:default}
 
 /* Entrada suave de cada página y esqueletos de carga */
-@keyframes panel-rise{from{opacity:0}to{opacity:1}}
 @keyframes panel-pulse{0%,100%{opacity:.5}50%{opacity:1}}
-.panel main:not([aria-busy]){animation:panel-rise .5s cubic-bezier(.23,1,.32,1) both}
 .panel .sk{background:#2a2a2014;border-radius:2px;animation:panel-pulse 2s ease-in-out infinite}
 .panel .sk-h1{height:46px;width:min(320px,70%);margin:28px 0 24px}
 .panel .sk-t{height:30px;width:55%;margin-bottom:12px}
@@ -139,7 +137,7 @@
 .panel .sk-cifras{display:flex;gap:40px;margin:30px 0 40px}
 .panel .sk-lista{border-top:1px solid var(--ink)}
 .panel .sk-fila{padding:20px 0;border-bottom:1px solid var(--rule)}
-@media (prefers-reduced-motion:reduce){.panel main:not([aria-busy]),.panel .sk{animation:none}}
+@media (prefers-reduced-motion:reduce){.panel .sk{animation:none}}
 .panel .sk-u{height:14px;width:110px}
 .panel .sk-et{height:13px;width:90px;margin-bottom:2px}
 .panel .sk-in{height:40px;width:100%;margin-top:6px}
