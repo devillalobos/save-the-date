@@ -28,6 +28,15 @@ export async function enviarLink(f: FormData) {
   redirect('/panel/login?ok=1');
 }
 
+export async function entrarConGoogle() {
+  const h = await headers();
+  const origin = `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('host')}`;
+  const sb = await createClient();
+  const { data, error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${origin}/panel/auth/callback` } });
+  if (error || !data?.url) err('/panel/login', 'No se pudo entrar con Google. Inténtalo de nuevo.');
+  redirect(data!.url);
+}
+
 export async function salir() {
   await (await createClient()).auth.signOut();
   redirect('/panel/login');

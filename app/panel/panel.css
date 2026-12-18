@@ -422,3 +422,8 @@
 .panel .gu2-b1,.panel .gu2-b2,.panel .gu2-b3{transform-box:fill-box;transform-origin:bottom;animation:gu2-gr 1.6s ease-out infinite}.panel .gu2-b2{animation-delay:.2s}.panel .gu2-b3{animation-delay:.4s}
 .panel .gu2-lid{animation:gu2-hop 1.8s ease-in-out infinite}
 .panel .gu2-cf,.panel .gu2-cf2,.panel .gu2-cf3{opacity:0;animation:gu2-up 1.8s ease-out infinite}.panel .gu2-cf2{animation-delay:.6s}.panel .gu2-cf3{animation-delay:1.1s}
+
+.panel .btn.gbtn{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:14px 20px;align-self:stretch}
+@media (hover:hover){.panel .btn.gbtn:hover{background:rgba(0,0,0,.04);border-color:var(--olive)}}
+.panel .div{display:flex;align-items:center;gap:14px;margin:26px 0 0;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.panel .div::before,.panel .div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
