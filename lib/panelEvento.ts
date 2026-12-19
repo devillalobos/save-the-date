@@ -18,14 +18,14 @@ export const cargarEvento = cache(async (username: string) => {
   const inicio = Date.now();
   const sb = await createClient();
   const { data: ev } = await sb.from('events')
-    .select('*, guests(id,code,nombre,idioma,telefono,created_at,visits(opened_at),calendar_adds(id))')
+    .select('*, guests(id,code,nombre,idioma,telefono,enviado_at,created_at,visits(opened_at),calendar_adds(id))')
     .eq('username', username).maybeSingle();
   await esperarMinimo(inicio);
   if (!ev) return null;
   const gs = [...(ev.guests ?? [])].sort((a: any, b: any) => String(a.created_at).localeCompare(String(b.created_at)));
   const guests = gs.map((x: any) => {
     const v: string[] = (x.visits ?? []).map((r: any) => r.opened_at).sort();
-    return { id: x.id, code: x.code, nombre: x.nombre, idioma: x.idioma, telefono: x.telefono,
+    return { id: x.id, code: x.code, nombre: x.nombre, idioma: x.idioma, telefono: x.telefono, enviado: !!x.enviado_at,
       visitas: v.length, ultima: v.length ? cuando(v[v.length - 1]) : null, cal: x.calendar_adds?.length ?? 0 };
   });
   const pl = esPlural(ev.anfitriones, ev.tipo);
