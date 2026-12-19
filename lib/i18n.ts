@@ -26,7 +26,7 @@ const TOP = (l: Lang, p: boolean) => verbo(p, ['tienen algo que contarte', 'tien
 const ACOMP = (l: Lang, p: boolean) => verbo(p, ['Acompáñanos el', 'Acompáñame el'], ['Join us on', 'Join me on'], l);
 const ESPERA = (l: Lang, p: boolean) => verbo(p, ['Te esperamos', 'Te espero'], ['Join us', 'Join me'], l);
 
-const DICT: Record<'boda' | 'cumpleanos' | 'otro', Dic> = {
+const DICT: Record<'boda' | 'cumpleanos' | 'quince' | 'bautizo' | 'baby_shower' | 'graduacion' | 'corporativo' | 'otro', Dic> = {
   boda: {
     es: (p) => ({ top: TOP('es', p), si: 'para decir “sí”', nos: 'Nos casamos', celebra: 'para celebrar la boda de', celebrar: 'Celebraremos en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
     en: (p) => ({ top: TOP('en', p), si: 'until we say “I do”', nos: 'We’re getting married', celebra: 'to celebrate the wedding of', celebrar: 'We will celebrate in', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
@@ -35,12 +35,32 @@ const DICT: Record<'boda' | 'cumpleanos' | 'otro', Dic> = {
     es: (p) => ({ top: TOP('es', p), si: 'para la fiesta', nos: '¡Vamos a celebrar!', celebra: 'para celebrar el cumpleaños de', celebrar: 'La fiesta será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
     en: (p) => ({ top: TOP('en', p), si: 'until the party', nos: 'Let’s celebrate!', celebra: 'to celebrate the birthday of', celebrar: 'The party is at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
   },
+  quince: {
+    es: (p) => ({ top: TOP('es', p), si: 'para la gran fiesta', nos: verbo(p, ['¡Celebramos los quince!', '¡Mis quince años!'], ['', ''], 'es'), celebra: 'para celebrar los quince años de', celebrar: 'La fiesta será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
+    en: (p) => ({ top: TOP('en', p), si: 'until the big party', nos: 'My quinceañera!', celebra: 'to celebrate the quinceañera of', celebrar: 'The party is at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
+  },
+  bautizo: {
+    es: (p) => ({ top: verbo(p, ['te invitan a un día muy especial', 'te invita a un día muy especial'], ['', ''], 'es'), si: 'para el bautizo', nos: 'Un día muy especial', celebra: 'para celebrar el bautizo de', celebrar: 'La ceremonia será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
+    en: (p) => ({ top: verbo(p, ['invite you to a very special day', 'invites you to a very special day'], ['invite you to a very special day', 'invites you to a very special day'], 'en'), si: 'until the baptism', nos: 'A very special day', celebra: 'to celebrate the baptism of', celebrar: 'The ceremony is at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
+  },
+  baby_shower: {
+    es: (p) => ({ top: verbo(p, ['esperan a alguien muy especial', 'espera a alguien muy especial'], ['', ''], 'es'), si: 'para el baby shower', nos: '¡Viene un bebé!', celebra: 'para celebrar la llegada del bebé de', celebrar: 'El baby shower será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
+    en: (p) => ({ top: verbo(p, ['are expecting someone very special', 'is expecting someone very special'], ['are expecting someone very special', 'is expecting someone very special'], 'en'), si: 'until the baby shower', nos: 'A baby is on the way!', celebra: 'to celebrate the baby of', celebrar: 'The baby shower is at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
+  },
+  graduacion: {
+    es: (p) => ({ top: verbo(p, ['tienen algo que celebrar contigo', 'tiene algo que celebrar contigo'], ['', ''], 'es'), si: 'para la graduación', nos: verbo(p, ['¡Nos graduamos!', '¡Me gradúo!'], ['', ''], 'es'), celebra: 'para celebrar la graduación de', celebrar: 'La celebración será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
+    en: (p) => ({ top: verbo(p, ['have something to celebrate with you', 'has something to celebrate with you'], ['have something to celebrate with you', 'has something to celebrate with you'], 'en'), si: 'until graduation', nos: verbo(p, ['We’re graduating!', 'I’m graduating!'], ['We’re graduating!', 'I’m graduating!'], 'en'), celebra: 'to celebrate the graduation of', celebrar: 'The celebration is at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
+  },
+  corporativo: {
+    es: () => ({ top: 'te invita a un evento', si: 'para el evento', nos: 'Tienes una invitación', celebra: 'para acompañar el evento de', celebrar: 'El evento será en', acomp: 'Acompáñanos el', espera: 'Te esperamos' }),
+    en: () => ({ top: 'invites you to an event', si: 'until the event', nos: 'You have an invitation', celebra: 'to join the event hosted by', celebrar: 'The event is at', acomp: 'Join us on', espera: 'Join us' }),
+  },
   otro: {
     es: (p) => ({ top: TOP('es', p), si: 'para el gran día', nos: verbo(p, ['Te invitamos', 'Te invito'], ['', ''], 'es'), celebra: 'para celebrar con', celebrar: 'Será en', acomp: ACOMP('es', p), espera: ESPERA('es', p) }),
     en: (p) => ({ top: TOP('en', p), si: 'until the big day', nos: 'You’re invited', celebra: 'to celebrate with', celebrar: 'It will be at', acomp: ACOMP('en', p), espera: ESPERA('en', p) }),
   },
 };
-const clave = (t: Tipo): keyof typeof DICT => (t === 'boda' || t === 'cumpleanos' ? t : 'otro');
+const clave = (t: Tipo): keyof typeof DICT => (t in DICT ? (t as keyof typeof DICT) : 'otro');
 
 export function textos(lang: Lang, fechaIso: string, tipo: Tipo = 'boda', anfitriones = '', plural?: boolean) {
   const base = textosBase(lang, fechaIso);
