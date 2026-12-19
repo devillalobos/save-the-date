@@ -2,8 +2,10 @@
 import { useEffect, useState } from 'react';
 import { borrarInvitado } from '@/app/panel/actions';
 import { toast } from './Toast';
+import { normalizarTel } from '@/lib/telefono';
+import ColaWhatsApp from './ColaWhatsApp';
 
-type G = { id: string; code: string; nombre: string; idioma: string; telefono: string | null; visitas: number; ultima: string | null; cal: number };
+type G = { id: string; code: string; nombre: string; idioma: string; telefono: string | null; enviado: boolean; visitas: number; ultima: string | null; cal: number };
 
 export default function GuestList({ usuario, anfitriones, tops, guests }: { usuario: string; anfitriones: string; tops: { es: string; en: string }; guests: G[] }) {
   const [origin, setOrigin] = useState('');
@@ -18,20 +20,21 @@ export default function GuestList({ usuario, anfitriones, tops, guests }: { usua
     const t = g.idioma === 'en'
       ? `Hi ${g.nombre}, ${anfitriones} ${tops.en}: ${link(g)}`
       : `Hola ${g.nombre}, ${anfitriones} ${tops.es}: ${link(g)}`;
-    let n = (g.telefono ?? '').replace(/\D/g, '');
-    if (n.length === 8) n = '506' + n; // número local de Costa Rica
+    const n = normalizarTel(g.telefono) ?? '';
     return `https://wa.me/${n}?text=${encodeURIComponent(t)}`;
   };
 
   if (!guests.length) return <p className="mut">Aún no hay invitados. Agrega uno o importa tu lista.</p>;
   return (
+    <>
+    <ColaWhatsApp usuario={usuario} anfitriones={anfitriones} tops={tops} guests={guests} />
     <ul className="gl">
       {guests.map((g) => (
         <li key={g.id}>
           <span className="n">{g.nombre}</span>
           <small className="id">{g.idioma.toUpperCase()}</small>
           <span className={g.visitas ? 'st on' : 'st'}>
-            {g.visitas ? `Abrió ${g.ultima}${g.visitas > 1 ? ` · ${g.visitas} veces` : ''}${g.cal ? ' · calendario' : ''}` : 'Sin abrir'}
+            {!g.visitas && g.enviado ? 'Enviado · sin abrir' : g.visitas ? `Abrió ${g.ultima}${g.visitas > 1 ? ` · ${g.visitas} veces` : ''}${g.cal ? ' · calendario' : ''}` : 'Sin abrir'}
           </span>
           <span className="ac">
             <button className="lnk" onClick={() => copiar(g)}>Copiar link</button>
@@ -41,5 +44,6 @@ export default function GuestList({ usuario, anfitriones, tops, guests }: { usua
         </li>
       ))}
     </ul>
+    </>
   );
 }

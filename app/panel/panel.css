@@ -427,3 +427,16 @@
 @media (hover:hover){.panel .btn.gbtn:hover{background:rgba(0,0,0,.04);border-color:var(--olive)}}
 .panel .div{display:flex;align-items:center;gap:14px;margin:26px 0 0;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .panel .div::before,.panel .div::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}
+
+/* Cola de WhatsApp: un invitado a la vez */
+.panel .cola-ini{margin:0 0 20px}
+.panel .cola{position:fixed;inset:0;z-index:50;background:var(--paper);overflow:auto;display:flex;justify-content:center}
+.panel .cola-in{width:min(440px,calc(100% - 40px));padding:28px 0 60px}
+.panel .cola-top{display:flex;justify-content:space-between;align-items:center;font:500 13px Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:10px}
+.panel .cola-bar{height:2px;background:var(--rule);margin-bottom:40px}.panel .cola-bar i{display:block;height:2px;background:var(--olive);transition:width .3s}
+.panel .cola-n{font-size:40px;line-height:1.1;margin:0 0 6px;font-weight:300}
+.panel .cola-msg{font:400 15px/1.5 Inter,system-ui,sans-serif;background:#2a2a200d;padding:14px;margin:18px 0 22px;word-break:break-word}
+.panel .cola-go{display:block;width:100%;padding:18px 26px}
+.panel .cola-row{display:flex;justify-content:space-between;margin:22px 0 8px}
+.panel .cola-nowa{display:inline-block;margin-top:14px;color:var(--mut)}
+.panel .cola-in-tel{display:block;width:100%;font:400 18px Inter,system-ui,sans-serif;padding:14px;margin:18px 0;border:1px solid var(--rule);background:transparent;color:var(--ink)}

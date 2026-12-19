@@ -114,6 +114,18 @@ export async function importarInvitados(username: string, filas: Fila[]) {
   return { ok: !error, n: error ? 0 : lista.length };
 }
 
+export async function marcarEnviado(username: string, guestId: string, enviado: boolean) {
+  const sb = await createClient();
+  const { error } = await sb.from('guests').update({ enviado_at: enviado ? new Date().toISOString() : null }).eq('id', guestId);
+  return { ok: !error };
+}
+
+export async function cambiarTelefono(username: string, guestId: string, telefono: string) {
+  const sb = await createClient();
+  const { error } = await sb.from('guests').update({ telefono: telefono.trim().slice(0, 30) || null }).eq('id', guestId);
+  return { ok: !error };
+}
+
 export async function borrarInvitado(username: string, guestId: string) {
   const sb = await createClient();
   await sb.from('guests').delete().eq('id', guestId); // RLS: solo invitados de tus eventos
