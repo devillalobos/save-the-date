@@ -1,9 +1,9 @@
-.panel{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;-webkit-user-select:text;user-select:text;
+.panel{position:fixed;inset:0;overflow:auto;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch;touch-action:pan-y;-webkit-user-select:text;user-select:text;
   --paper:#efe8da;--ink:#2a2a20;--mut:#7a7662;--olive:#4f5a30;--gold:#a8864a;--rule:#2a2a2024;
   background:var(--paper);color:var(--ink);font:300 20px/1.45 "Cormorant Garamond",Georgia,serif}
 .panel *{box-sizing:border-box}
-.panel main{width:min(1100px,calc(100vw - 40px));margin:0 auto;padding:0 0 120px}
-.panel main.narrow{width:min(420px,calc(100vw - 40px));padding-top:12vh}
+.panel main{width:min(1100px,calc(100% - 40px));margin:0 auto;padding:0 0 120px}
+.panel main.narrow{width:min(420px,calc(100% - 40px));padding-top:12vh}
 .panel h1{font-weight:300;font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.01em;margin:28px 0 24px}
 .panel h2{font-weight:300;font-size:36px;margin:72px 0 18px;border-top:1px solid var(--rule);padding-top:28px}
 .panel h3{font-weight:400;font-size:24px;margin:0 0 4px}
