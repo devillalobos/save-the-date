@@ -107,7 +107,7 @@ export default function Landing() {
       <footer>
         <div className="wrap">
           <span>saveourdate</span>
-          <span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · Hecho en Costa Rica</span>
+          <span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span>
         </div>
       </footer>
     </div>
