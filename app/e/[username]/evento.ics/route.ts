@@ -15,7 +15,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ username
   const d = evento.fecha.slice(0, 10).replace(/-/g, '');
   const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-  const url = `${SITE_URL}/@${u}`;
+  const l = q.searchParams.get('l');
+  const url = l && l.startsWith(`${SITE_URL}/@${u}/`) ? l : `${SITE_URL}/@${u}`; // el link propio del invitado si viene en la URL
   const esc = (s: string) => s.replace(/[\\,;]/g, (c) => '\\' + c).replace(/\n/g, '\\n');
   const body = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//saveourdate//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',

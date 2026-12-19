@@ -36,6 +36,6 @@ export function buildMarkup(ev: Evento, t: Textos, lang: Lang, url: string) {
 ${sec((t.diaMes.match(/[A-Za-zÁÉÍÓÚáéíóú]{3,}/)?.[0][0] || 'M').toUpperCase(), `<span class="cap">${t.acomp}</span>${ORN}${hw(t.diaMes)}<span class="serif" style="font-size:clamp(28px,8vw,40px)">${year}</span>`)}
 ${sec(ev.lugar[0], `<span class="cap">${t.celebrar}</span>${ORN}${hw(ev.lugar)}<span class="small">${t.nota}</span>`)}
 ${sec('∞', `<span class="cap">${t.faltan}</span>${ORN}<div id="cd" style="display:flex;gap:clamp(14px,5vw,34px);margin:14px 0 6px"></div><span class="small">${t.si}</span>`)}
-${sec(B ?? A, `<span class="cap">${t.std}</span>${hwSvg(t.espera, 'hw hwmd')}<span class="fin-it">${t.celebra}<br><em>${esc(ev.anfitriones)}</em></span><div class="fila"><div><span>${t.rFech}</span><b>${t.diaCorto}</b></div><i></i><div><span>${t.rLug}</span><b>${esc(ev.lugar)}</b></div></div><a class="btn" id="cal" href="${ev.icsBase ?? '/evento.ics'}?lang=${lang}" data-g="${esc(gcal(ev, t, url))}">${t.cal}</a>`)}
+${sec(B ?? A, `<span class="cap">${t.std}</span>${hwSvg(t.espera, 'hw hwmd')}<span class="fin-it">${t.celebra}<br><em>${esc(ev.anfitriones)}</em></span><div class="fila"><div><span>${t.rFech}</span><b>${t.diaCorto}</b></div><i></i><div><span>${t.rLug}</span><b>${esc(ev.lugar)}</b></div></div><a class="btn" id="cal" href="${ev.icsBase ?? '/evento.ics'}?lang=${lang}${ev.icsBase ? `&l=${encodeURIComponent(url)}` : ''}" data-g="${esc(gcal(ev, t, url))}">${t.cal}</a>`)}
 </div><div id="ih">${t.swipe}</div></main>`;
 }

@@ -52,6 +52,6 @@ export async function Pagina({ sp, slug, ev = evento, nombre, pref, track }: Pro
     std: t.std, nos: ev.titulo?.trim() || t.nos, cardLinea: t.cardLinea(ev.lugar),
     sobre: ev.sobre ?? null, sello: ev.sello ?? null, track: track ?? null,
   };
-  const url = track ? `${SITE_URL}/@${track.u}` : SITE_URL + '/';
+  const url = track ? `${SITE_URL}/@${track.u}/${track.c}` : SITE_URL + '/';
   return <Experience key={lang} nombre={n} svg={nameSvg(n)} html={buildMarkup(ev, t, lang, url)} cfg={cfg} />;
 }
