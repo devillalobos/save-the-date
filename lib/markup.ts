@@ -16,7 +16,7 @@ const hw = (t: string) => {
 function gcal(ev: Evento, t: Textos, url: string) {
   const d = ev.fecha.slice(0, 10).replace(/-/g, '');
   const n = new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8) + 1)).toISOString().slice(0, 10).replace(/-/g, '');
-  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${ev.anfitriones} · ${t.std}`, dates: `${d}/${n}`, location: `${ev.lugar}, ${ev.pais}`, details: `${t.formal}.
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `${ev.anfitriones} · ${t.std}`, dates: `${d}/${n}`, location: `${ev.lugar}, ${ev.pais}`, details: `${t.formal}
 ${url}` });
   return 'https://calendar.google.com/calendar/render?' + p.toString();
 }

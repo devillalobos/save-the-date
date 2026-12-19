@@ -25,7 +25,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ username
     `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${n}`,
     `SUMMARY:${esc(`${evento.anfitriones} · ${t.std}`)}`,
     `LOCATION:${esc(`${evento.lugar}, ${evento.pais}`)}`,
-    `DESCRIPTION:${esc(`${t.formal}.\n${url}`)}`,
+    `DESCRIPTION:${esc(`${t.formal}\n${url}`)}`,
     `URL:${url}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(evento.anfitriones)}`, 'TRIGGER:-P7D', 'END:VALARM',
     'END:VEVENT', 'END:VCALENDAR', '',
