@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import NuevoEvento from '@/components/panel/NuevoEvento';
+import AterrizaLista from '@/components/panel/AterrizaLista';
 import EventoLink from '@/components/panel/EventoLink';
 import { TIPO_INFO } from '@/lib/tipos';
 import { createClient } from '@/lib/supabase/server';
@@ -27,7 +28,7 @@ export default async function Eventos({ searchParams }: { searchParams: Promise<
             <Link href="/panel/nuevo" className="btn"><span className="solo-pc">+ Nuevo evento</span><span className="solo-movil">+ Nuevo</span></Link>
           </div>
           {e && <p className="aviso err">{e}</p>}
-          <ul className="lista">
+          <AterrizaLista><ul className="lista">
             {eventos!.map((v: any) => (
               <li key={v.username}>
                 <EventoLink href={`/panel/${v.username}`} className="ev">
@@ -38,7 +39,7 @@ export default async function Eventos({ searchParams }: { searchParams: Promise<
                 </EventoLink>
               </li>
             ))}
-          </ul>
+          </ul></AterrizaLista>
         </>
       ) : (
         <>

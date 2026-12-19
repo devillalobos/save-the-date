@@ -52,3 +52,15 @@ export function terminar(titulo: HTMLElement) {
   const falta = Math.max(0, DUR + 40 - (v.t0 ? performance.now() - v.t0 : 0));
   window.setTimeout(() => { titulo.style.visibility = ''; quitarVuelo(); }, falta);
 }
+
+/** Vuelta a la lista: el nombre del título viaja hasta su tarjeta (la que tiene el mismo texto). */
+export function aterrizarEnLista(contenedor: ParentNode) {
+  const v = typeof window !== 'undefined' ? window.__vuelo : undefined;
+  if (!v) return;
+  const t = v.el.textContent;
+  const destino = Array.from(contenedor.querySelectorAll<HTMLElement>('b')).find((b) => b.textContent === t);
+  if (!destino) { quitarVuelo(); return; }
+  destino.style.visibility = 'hidden';
+  aterrizar(destino);
+  terminar(destino);
+}

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { aterrizar, hayVuelo, terminar } from '@/lib/vuelo';
+import { aterrizar, hayVuelo, iniciarVuelo, terminar } from '@/lib/vuelo';
 
 export type Tab = 'res' | 'inv' | 'dat' | 'sob';
 export const TABS: { k: Tab; n: string; i: React.ReactNode }[] = [
@@ -74,7 +74,10 @@ export default function EventoShell({ username, anfitriones, sub, cifras, inicia
   return (
     <div ref={raiz}>
       <header className={`evhd${sc ? ' sc' : ''}${re ? ' re' : ''}${t === 'sob' || t === 'dat' ? ' solo' : ''}`}>
-        <Link href="/panel" className="evback lnk">← Eventos</Link>
+        <Link href="/panel" className="evback lnk" onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          if (h1.current) iniciarVuelo(h1.current); // el nombre vuelve volando a su tarjeta
+        }}>← Eventos</Link>
         <h1 className="evnm" ref={h1}>{anfitriones}</h1>
         <p className="evsub s1">{sub} · @{username}</p>
         <div className="evsub s2" aria-hidden={!sc}>
