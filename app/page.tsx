@@ -43,7 +43,6 @@ export default function Landing() {
           <p>Invitaciones digitales para bodas, cumpleaños y quinceaños. Antes de leer la fecha, cada invitado ya sabe que lo estabas esperando.</p>
           <div className="cta">
             <Link className="btn" href="/panel">Crear mi evento</Link>
-            <Link className="lnk" href="/maria-jose">Ver invitación de ejemplo</Link>
           </div>
         </div>
         <div className="envwrap">
@@ -100,7 +99,6 @@ export default function Landing() {
           <p>Dale a cada uno su propio enlace y mándalo por mensaje, correo o redes. Se abre en el navegador, en español o inglés, sin instalar nada.</p>
           <div className="cta">
             <Link className="btn" href="/panel">Crear mi evento</Link>
-            <Link className="lnk" href="/maria-jose">Ver invitación de ejemplo</Link>
           </div>
           <div className="url2">saveourdate.io/<span>@ustedes</span></div>
         </div>
@@ -109,7 +107,7 @@ export default function Landing() {
       <footer>
         <div className="wrap">
           <span>saveourdate</span>
-          <span>Hecho en Costa Rica</span>
+          <span><Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · Hecho en Costa Rica</span>
         </div>
       </footer>
     </div>
